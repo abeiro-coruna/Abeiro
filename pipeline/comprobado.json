@@ -97,5 +97,11 @@
   {"tipo": "add", "puntos": [[43.337768, -8.392239], [43.337909, -8.392406]], "fondo": 3.5, "fuente": "Mapillary 278530823967016 (2020) y 308320930904214 (2020): Avenida de Montserrat, arcos sobre columnas"},
   {"tipo": "add", "puntos": [[43.337454, -8.391916], [43.337578, -8.392045]], "fondo": 3.5, "fuente": "Mapillary 278530823967016 (2020) y 308320930904214 (2020): Avenida de Montserrat, arcos sobre columnas"},
   {"tipo": "add", "puntos": [[43.33704, -8.391599], [43.337206, -8.391714]], "fondo": 3.5, "fuente": "Mapillary 2983777195175667 (2019) y 1000794777339578 (2020): Avenida de Montserrat, arcos sobre columnas"},
-  {"tipo": "add", "puntos": [[43.336582, -8.391386], [43.336752, -8.391458]], "fondo": 3.5, "fuente": "Mapillary 185925470070014 (2019): Avenida de Montserrat, arcos sobre columnas"}
+  {"tipo": "add", "puntos": [[43.336582, -8.391386], [43.336752, -8.391458]], "fondo": 3.5, "fuente": "Mapillary 185925470070014 (2019): Avenida de Montserrat, arcos sobre columnas"},
+  {"tipo": "add", "puntos": [[43.370389, -8.416971], [43.370427, -8.417131], [43.370365, -8.417232]], "fondo": 3.5, "fuente": "Mapillary 159882596085219 (2019) y 270357444771371 (2019): Paseo de Ronda, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.370335, -8.416786], [43.370389, -8.416973]], "fondo": 3.5, "fuente": "Mapillary 270357444771371 (2019) y 2848220105494433 (2019): Paseo de Ronda, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.370275, -8.416606], [43.370335, -8.416787]], "fondo": 3.5, "fuente": "Mapillary 2848220105494433 (2019) y 136682235107074 (2019): Paseo de Ronda, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.370189, -8.416391], [43.370276, -8.416608]], "fondo": 3.5, "fuente": "Mapillary 136682235107074 (2019): Paseo de Ronda, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.370051, -8.416113], [43.37019, -8.416393]], "fondo": 3.5, "fuente": "Mapillary 136682235107074 (2019) y 773970783316598 (2019): Paseo de Ronda, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.374728, -8.401193], [43.374649, -8.401689]], "fondo": 3.5, "fuente": "Mapillary 497598211287493 (2019) y 551549505858475 (2019): Rúa Curros Enríquez, soportal bajo el edificio claro"}
 ]
