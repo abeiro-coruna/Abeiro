@@ -52,7 +52,10 @@
 
     const { quarters, wind } = conditions;
     const bits = [];
-    if (!quarters.length) {
+    if (!quarters.length && conditions.source === 'measured') {
+      $('sky-headline').textContent = 'Está lloviendo ahora';
+      $('sky-sub').textContent = `Medido en ${station.station}, sin previsión en directo`;
+    } else if (!quarters.length) {
       $('sky-headline').textContent = 'Sin previsión en directo';
       $('sky-sub').textContent = 'Toca para elegir el tiempo que hace';
     } else {
