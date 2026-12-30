@@ -85,5 +85,13 @@
   {"tipo": "add", "puntos": [[43.374821, -8.429842], [43.374792, -8.429975]], "fondo": 3.5, "fuente": "Mapillary 460332565243743 (2015): Rúa Manuel Azaña, soportal de columnas altas"},
   {"tipo": "add", "puntos": [[43.374791, -8.429503], [43.374751, -8.429749]], "fondo": 3.5, "fuente": "Mapillary 804098577149055 (2015): Rúa Manuel Azaña, soportal de columnas altas"},
   {"tipo": "add", "puntos": [[43.374815, -8.429252], [43.37479, -8.429505]], "fondo": 3.5, "fuente": "Mapillary 804098577149055 (2015): Rúa Manuel Azaña, soportal de columnas altas"},
-  {"tipo": "add", "puntos": [[43.374826, -8.429047], [43.374815, -8.429254]], "fondo": 3.5, "fuente": "Mapillary 804098577149055 (2015): Rúa Manuel Azaña, soportal de columnas altas"}
+  {"tipo": "add", "puntos": [[43.374826, -8.429047], [43.374815, -8.429254]], "fondo": 3.5, "fuente": "Mapillary 804098577149055 (2015): Rúa Manuel Azaña, soportal de columnas altas"},
+  {"tipo": "add", "puntos": [[43.350188, -8.406661], [43.350976, -8.406475], [43.350922, -8.406036]], "fondo": 3.5, "fuente": "Mapillary 210764293887220 (2015) y 277416290696860 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.349797, -8.406762], [43.350113, -8.406688]], "fondo": 3.5, "fuente": "Mapillary 180960777214176 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.349381, -8.406859], [43.349553, -8.406818]], "fondo": 3.5, "fuente": "Mapillary 2985493575062255 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.34872, -8.407014], [43.349381, -8.406859]], "fondo": 3.5, "fuente": "Mapillary 109149114556902 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.348405, -8.407089], [43.34872, -8.407014]], "fondo": 3.5, "fuente": "Mapillary 291282959167487 (2015) y 368002794626198 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.350089, -8.40646], [43.349768, -8.406537]], "fondo": 3.5, "fuente": "Mapillary 159149229461023 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.34955, -8.406589], [43.349071, -8.406703]], "fondo": 3.5, "fuente": "Mapillary 822513301690909 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.348853, -8.406755], [43.348375, -8.406869]], "fondo": 3.5, "fuente": "Mapillary 822513301690909 (2015) y 109149114556902 (2015): Rúa Rafael Alberti, soportal con columnas"}
 ]
