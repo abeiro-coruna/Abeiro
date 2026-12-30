@@ -160,5 +160,6 @@
   {"tipo": "add", "puntos": [[43.364363, -8.409175], [43.364453, -8.408998]], "fondo": 3, "fuente": "Mapillary 220380356253516 y 1956947081124387 (2019): soportal de columnas junto a la cafetería O Toll"},
   {"tipo": "techo", "puntos": [[43.371013, -8.400969], [43.370968, -8.401043]], "fondo": 3, "fuente": "Mapillary 222169322692150 y 506523690712034 (2019): bajo abierto con pilar (posición aproximada)"},
   {"tipo": "techo", "puntos": [[43.374397, -8.402649], [43.374227, -8.402577]], "fondo": 3, "fuente": "Mapillary 530567411437843 (2019) y vecinas: bajo abierto sobre columnas, tras murete"},
-  {"tipo": "techo", "puntos": [[43.351121, -8.409863], [43.350997, -8.409935]], "fondo": 3, "fuente": "Mapillary 918470198940781 y 3013342622220324 (2019): bajo retranqueado con columnas junto a O Castelo"}
+  {"tipo": "techo", "puntos": [[43.351121, -8.409863], [43.350997, -8.409935]], "fondo": 3, "fuente": "Mapillary 918470198940781 y 3013342622220324 (2019): bajo retranqueado con columnas junto a O Castelo"},
+  {"tipo": "techo", "puntos": [[43.374456, -8.402469], [43.374519, -8.402647]], "fondo": 5, "fuente": "Mapillary 1444220062612681 (2019) y vecinas: paso bajo el edificio de la Plaza de España"}
 ]
