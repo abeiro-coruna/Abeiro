@@ -156,5 +156,9 @@
   {"tipo": "techo", "puntos": [[43.349019, -8.408354], [43.348782, -8.408412]], "fondo": 3, "fuente": "Mapillary 319667369545080 y 803199960303674 (2016): Elviña, marquesina de los locales bajos entre las dos torres (posición aproximada)"},
   {"tipo": "add", "puntos": [[43.370362, -8.419105], [43.370373, -8.419063], [43.370364, -8.419033], [43.37031, -8.418937]], "fondo": 3, "fuente": "Mapillary 591640245139587 y 221714219414717 (2019): esquina junto al Paseo de Ronda, bajos sobre columnas altas"},
   {"tipo": "techo", "puntos": [[43.370276, -8.419402], [43.370363, -8.419105]], "fondo": 4, "fuente": "Mapillary 591640245139587 y 221714219414717 (2019): esquina junto al Paseo de Ronda, bajos sobre columnas altas (tras barandilla)"},
-  {"tipo": "add", "puntos": [[43.370839, -8.401605], [43.370931, -8.401401]], "fondo": 3, "fuente": "Mapillary 172363281471392 y 152753726819251 (2019): marquesina sobre pilares junto a la iglesia"}
+  {"tipo": "add", "puntos": [[43.370839, -8.401605], [43.370931, -8.401401]], "fondo": 3, "fuente": "Mapillary 172363281471392 y 152753726819251 (2019): marquesina sobre pilares junto a la iglesia"},
+  {"tipo": "add", "puntos": [[43.364363, -8.409175], [43.364453, -8.408998]], "fondo": 3, "fuente": "Mapillary 220380356253516 y 1956947081124387 (2019): soportal de columnas junto a la cafetería O Toll"},
+  {"tipo": "techo", "puntos": [[43.371013, -8.400969], [43.370968, -8.401043]], "fondo": 3, "fuente": "Mapillary 222169322692150 y 506523690712034 (2019): bajo abierto con pilar (posición aproximada)"},
+  {"tipo": "techo", "puntos": [[43.374397, -8.402649], [43.374227, -8.402577]], "fondo": 3, "fuente": "Mapillary 530567411437843 (2019) y vecinas: bajo abierto sobre columnas, tras murete"},
+  {"tipo": "techo", "puntos": [[43.351121, -8.409863], [43.350997, -8.409935]], "fondo": 3, "fuente": "Mapillary 918470198940781 y 3013342622220324 (2019): bajo retranqueado con columnas junto a O Castelo"}
 ]
