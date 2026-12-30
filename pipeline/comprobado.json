@@ -1,0 +1,6 @@
+[
+  {"tipo": "add", "desde": [43.368746, -8.420396], "hasta": [43.368843, -8.419815], "fondo": 3.5,
+   "fuente": "Mapillary 565097418212808 y 183952100161426 (2019): Casa del Agua, fachada sobre columnas"},
+  {"tipo": "techo", "desde": [43.368843, -8.419815], "hasta": [43.368936, -8.419259], "fondo": 3.5,
+   "fuente": "Mapillary 848929242643639 y 313781090348673 (2019): Casa del Agua, mismo vuelo pero con un cristal delante"}
+]

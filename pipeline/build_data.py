@@ -7,6 +7,11 @@ planta o más arriba (min_floor >= 1) y no tiene nada construido debajo. Si es
 profundo (>= 1,7 m) es un soportal; si es más estrecho es un voladizo o galería.
 Con --catastro se añaden además los recintos rotulados SOP (soportal) o PJE
 (pasaje) de la cartografía oficial del Catastro.
+
+Lo que OpenStreetMap no tiene y se ha comprobado en una foto va en
+comprobado.json: "add" es un soportal por el que se pasa (crea camino) y "techo"
+uno que solo tapa. desde/hasta son [lat, lng] por el centro de lo cubierto, como
+en las correcciones que copia la app; "fondo" es el ancho en metros (3 si falta).
 """
 import argparse
 import json
@@ -15,6 +20,7 @@ import os
 import re
 import unicodedata
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 import pyarrow.parquet as pq
@@ -28,6 +34,8 @@ from skimage.morphology import skeletonize
 LON0, LAT0 = -8.41, 43.36
 MX = 111320 * math.cos(math.radians(LAT0))
 MY = 111132.0
+
+CHECKED = Path(__file__).with_name("comprobado.json")
 
 ARCADE_MIN_DEPTH = 1.7  # m
 OVERHANG_MIN_DEPTH = 0.5  # m
@@ -176,6 +184,27 @@ def catastro_arcades(path):
         geom = shapely.transform(geom, lambda c: np.column_stack(project.transform(c[:, 0], c[:, 1])))
         found.extend(polygons(to_local(geom)))
     return found
+
+
+def checked(path):
+    """Lo comprobado en fotos: (soportales por los que se pasa, techos que solo tapan)."""
+    walkways, roofs = [], []
+    for entry in json.loads(Path(path).read_text(encoding="utf-8")):
+        line = to_local(LineString([(lng, lat) for lat, lng in (entry["desde"], entry["hasta"])]))
+        strip = line.buffer(entry.get("fondo", 3) / 2, cap_style="flat")
+        {"add": walkways, "techo": roofs}[entry["tipo"]].append(strip)
+    return walkways, roofs
+
+
+def carve(ground, heights, walkways):
+    """Quita la planta baja que ocupa un soportal comprobado: por ahí se pasa."""
+    hole = unary_union(walkways)
+    pieces, tall = [], []
+    for poly, height in zip(ground, heights):
+        for piece in polygons(poly.difference(hole)) if poly.intersects(hole) else [poly]:
+            pieces.append(piece)
+            tall.append(height)
+    return pieces, tall
 
 
 def open_overhangs(over, ground):
@@ -727,14 +756,18 @@ def main():
 
     print("edificios…", flush=True)
     ground, heights, over, shelters = building_layers(args.raw)
+    walkways, roofs = checked(CHECKED)
+    ground, heights = carve(ground, heights, walkways)
     pieces = open_overhangs(over, ground)
     arcades, overhangs = classify(pieces)
     if args.catastro:
         official = catastro_arcades(args.catastro)
         arcades = polygons(unary_union(arcades + official))
         print(f"  catastro: {len(official)} recintos SOP/PJE")
+    arcades = polygons(unary_union(arcades + walkways))
+    print(f"  comprobado en fotos: {len(walkways)} soportales, {len(roofs)} techos")
     # Las marquesinas tapan y se pintan, pero no abren caminos nuevos: muchas están en recintos cerrados.
-    canopies = classify(open_overhangs(shelters, ground))[0]
+    canopies = classify(open_overhangs(shelters, ground))[0] + roofs
     roofed = polygons(unary_union(arcades + canopies))
     print(f"  soportales: {len(arcades)}   marquesinas: {len(canopies)}   voladizos: {len(overhangs)}", flush=True)
 

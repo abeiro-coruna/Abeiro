@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -52,6 +53,35 @@ class OpenRoofs(unittest.TestCase):
             ground, _, over, shelters = build_data.building_layers(raw)
             outlines, _ = build_data.building_outlines(raw)
         self.assertEqual([len(ground), len(over), len(shelters), len(outlines)], [1, 1, 1, 1])
+
+
+class Checked(unittest.TestCase):
+    """Lo comprobado en fotos (o avisado por la gente) se añade a lo que trae OpenStreetMap."""
+
+    def test_un_soportal_crea_camino_y_un_techo_solo_tapa(self):
+        a, b, c = [43.3600, -8.4100], [43.3600, -8.4096], [43.3600, -8.4092]
+        entries = [{"tipo": "add", "desde": a, "hasta": b, "fuente": "foto"},
+                   {"tipo": "techo", "desde": b, "hasta": c, "fondo": 6, "fuente": "foto"}]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "comprobado.json"
+            path.write_text(json.dumps(entries), encoding="utf-8")
+            walkways, roofs = build_data.checked(path)
+        length = 0.0004 * build_data.MX
+        self.assertEqual([len(walkways), len(roofs)], [1, 1])
+        self.assertAlmostEqual(walkways[0].area, length * 3, delta=1)
+        self.assertAlmostEqual(roofs[0].area, length * 6, delta=1)
+
+    def test_bajo_un_soportal_comprobado_no_hay_pared(self):
+        ground, heights = build_data.carve([box(0, 0, 40, 20), box(60, 0, 80, 20)], [12.0, 7.0], [box(0, 0, 40, 4)])
+        self.assertEqual(heights, [12.0, 7.0])
+        self.assertAlmostEqual(sum(g.area for g in ground), 40 * 16 + 20 * 20, delta=1)
+
+    def test_la_lista_del_proyecto_se_puede_leer(self):
+        for entry in json.loads(build_data.CHECKED.read_text(encoding="utf-8")):
+            self.assertIn(entry["tipo"], ("add", "techo"))
+            self.assertTrue(entry["fuente"])
+            for lat, lng in (entry["desde"], entry["hasta"]):
+                self.assertTrue(43.29 < lat < 43.41 and -8.49 < lng < -8.34, entry)
 
 
 class SearchPlaces(unittest.TestCase):
