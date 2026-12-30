@@ -2,7 +2,7 @@
 
 Lluvia, soportales y rutas a pie para mojarse lo menos posible en A Coruña.
 
-**La app:** https://anxogp08.github.io/Abeiro/
+**La app:** https://abeiro-coruna.github.io/Abeiro/
 
 ## Ponerla en el móvil
 
