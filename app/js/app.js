@@ -144,7 +144,6 @@
   function makeMap(data, landmarks) {
     map = L.map('map', {
       zoomControl: false, fadeAnimation: false, minZoom: 13, maxZoom: 19,
-      maxBounds: BOUNDS, maxBoundsViscosity: 0.8,
     }).setView([43.3705, -8.3972], 16);
     map.attributionControl.setPrefix(false);
     base = Basemap.create(L, data, projection, landmarks).addTo(map);
@@ -153,11 +152,22 @@
     pins = L.layerGroup().addTo(map);
     meLayer = L.layerGroup().addTo(map);
     map.on('click', onMapClick);
+    map.on('moveend', keepInCity);
     map.on('dragstart', () => setFollow(false));
     $('map').addEventListener('pointerdown', () => { framed = null; });
     new ResizeObserver(() => { map.invalidateSize({ animate: false }); frame(); }).observe($('map'));
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { base.restyle(); drawRoute(); });
     document.fonts?.ready.then(() => base.restyle());
+  }
+
+  // Solo el centro tiene que quedarse en la ciudad. Con maxBounds lo tenía que hacer la
+  // pantalla entera, y en una grande con poco zoom el mapa no se dejaba arrastrar.
+  function keepInCity() {
+    const [[south, west], [north, east]] = BOUNDS;
+    const here = map.getCenter();
+    const back = L.latLng(Math.min(north, Math.max(south, here.lat)), Math.min(east, Math.max(west, here.lng)));
+    // Con margen: tras redondear a píxeles, el centro puede quedar un pelo fuera.
+    if (map.project(here).distanceTo(map.project(back)) > 2) map.panTo(back);
   }
 
   // Cuánto mapa tapan la ventana del cielo (arriba) y el panel (abajo).
