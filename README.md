@@ -33,6 +33,13 @@ borra `.github/workflows/observaciones.yml`.
 - Casa, trabajo y sitios guardados; enlaces para compartir una ruta.
 - Corregir soportales que falten o sobren (se guarda en tu móvil).
 
+## Avisos de soportales que faltan
+
+El botón «Enviar aviso» aparece cuando la página tiene un formulario de Google
+configurado. Crea uno con una sola pregunta de párrafo, sin recoger direcciones de
+correo, publícalo, pide su «enlace previamente rellenado» (escribiendo `PRUEBA` en
+la respuesta) y pégalo en `app/index.html`, en `<meta name="report-form">`.
+
 ## Para tocarla
 
 ```bash

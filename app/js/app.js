@@ -900,6 +900,17 @@
     Router.applyUserArcades(state.net, state.edits);
     drawEdits();
     $('edit-export').hidden = true;
+    paintSend();
+  }
+
+  // Solo hay envío si la página tiene un formulario configurado y algo que contar.
+  function paintSend() {
+    const form = document.querySelector('meta[name="report-form"]')?.content;
+    const href = state.edits.length ? Report.link(form, Report.text(state.edits, latlngOf)) : null;
+    const changed = $('edit-send').hidden !== !href;
+    $('edit-send').hidden = $('send-note').hidden = !href;
+    if (href) $('edit-send').href = href;
+    if (changed && state.view === 'edit' && sheet.snap === 'peek') fit('peek', { animate: false });
   }
 
   function addEdit(point) {
@@ -923,6 +934,7 @@
     $('open-edit').onclick = () => {
       state.editStart = null;
       editorHint();
+      paintSend();
       show('edit');
     };
     for (const type of ['add', 'remove']) {
@@ -939,14 +951,13 @@
       editorHint();
     };
     $('edit-copy').onclick = async () => {
-      const geo = (p) => latlngOf(p).map((v) => Number(v.toFixed(6)));
-      const text = JSON.stringify(state.edits.map((e) => ({ tipo: e.type, desde: geo(e.a), hasta: geo(e.b) })));
+      const text = Report.text(state.edits, latlngOf);
       $('edit-export').value = text;
       $('edit-export').hidden = false;
       fit('full');
       try {
         await navigator.clipboard.writeText(text);
-        editorHint('Copiadas. Pégamelas en el chat y las incorporo al mapa.');
+        editorHint('Copiadas.');
       } catch {
         $('edit-export').select();
         editorHint('Copia el texto de abajo.');

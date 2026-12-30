@@ -6,6 +6,8 @@
 <meta name="claude:search" content="Mapa de soportales de A Coruña con previsión de lluvia y rutas a pie para mojarse lo menos posible. Eliges destino y ves qué tramos van a cubierto.">
 <meta name="description" content="Rutas a pie por A Coruña para mojarte lo menos posible: soportales, galerías y resguardo del viento.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Enlace previamente rellenado de un formulario de Google: con él aparece «Enviar aviso». -->
+<meta name="report-form" content="">
 <meta name="theme-color" content="#14324a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -74,7 +76,7 @@
           <ul id="recent-list"></ul>
         </div>
         <nav class="links">
-          <button type="button" id="open-edit" data-icon="edit">Corregir soportales</button>
+          <button type="button" id="open-edit" data-icon="edit">Falta un soportal</button>
           <button type="button" id="open-about" data-icon="info">Qué sabe este mapa</button>
         </nav>
         <div id="install" hidden>
@@ -132,7 +134,7 @@
       </div>
 
       <div id="view-edit" class="view" hidden>
-        <div class="head"><h2>Corregir soportales</h2><button type="button" class="bare close-view" aria-label="Terminar de corregir" data-icon="close"></button></div>
+        <div class="head"><h2>Falta un soportal</h2><button type="button" class="bare close-view" aria-label="Terminar de corregir" data-icon="close"></button></div>
         <p id="editor-hint" role="status"></p>
         <div class="segmented">
           <button type="button" id="edit-add" aria-pressed="true">Aquí hay soportal</button>
@@ -142,13 +144,15 @@
           <button type="button" id="edit-undo">Deshacer</button>
           <button type="button" id="edit-copy">Copiar mis correcciones</button>
         </div>
+        <a id="edit-send" target="_blank" rel="noopener" hidden>Enviar aviso</a>
+        <p id="send-note" class="note" hidden>Se abre un formulario: pulsa Enviar allí. Solo lleva los tramos que marcaste.</p>
         <textarea id="edit-export" rows="4" hidden readonly aria-label="Tus correcciones"></textarea>
       </div>
 
       <div id="view-about" class="view" hidden>
         <div class="head"><h2>Qué sabe este mapa</h2><button type="button" class="bare close-view" aria-label="Cerrar" data-icon="close"></button></div>
         <p>Los soportales salen de los volúmenes de edificio con hueco debajo que hay en OpenStreetMap. Las galerías y balcones que sobresalen cuentan como media protección. El resguardo del viento es un cálculo a partir de la altura de los edificios.</p>
-        <p><strong>Faltan soportales.</strong> Según <a href="https://www.elidealgallego.com/a-coruna/2026-02-16/lluvia-constante-revela-falta-espacios-cubiertos-ciudad-837009.html" target="_blank" rel="noopener">El Ideal Gallego</a>, hay un tramo de casi 700 m en el Paseo Marítimo y otro muy largo, con huecos, en <button type="button" class="link" data-fly="Rúa Emilio González López">Emilio González López</button>. Si los conoces, márcalos con «Corregir soportales».</p>
+        <p><strong>Faltan soportales.</strong> El mapa solo tiene los que alguien ha dibujado en OpenStreetMap. Si ves uno que no sale, márcalo en «Falta un soportal».</p>
         <h3>Dónde hay más soportal en el mapa</h3>
         <ol id="ranking"></ol>
         <p class="note">Mapa: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps. Portales: CartoCiudad (IGN). Previsión: Open-Meteo. Mediciones: MeteoGalicia.</p>
@@ -219,6 +223,7 @@
 <script src="vendor/leaflet.js"></script>
 <script src="js/router.js"></script>
 <script src="js/nav.js"></script>
+<script src="js/report.js"></script>
 <script src="js/weather.js"></script>
 <script src="js/search.js"></script>
 <script src="js/icons.js"></script>
