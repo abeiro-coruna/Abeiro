@@ -93,5 +93,9 @@
   {"tipo": "add", "puntos": [[43.348405, -8.407089], [43.34872, -8.407014]], "fondo": 3.5, "fuente": "Mapillary 291282959167487 (2015) y 368002794626198 (2015): Rúa Rafael Alberti, soportal con columnas"},
   {"tipo": "add", "puntos": [[43.350089, -8.40646], [43.349768, -8.406537]], "fondo": 3.5, "fuente": "Mapillary 159149229461023 (2015): Rúa Rafael Alberti, soportal con columnas"},
   {"tipo": "add", "puntos": [[43.34955, -8.406589], [43.349071, -8.406703]], "fondo": 3.5, "fuente": "Mapillary 822513301690909 (2015): Rúa Rafael Alberti, soportal con columnas"},
-  {"tipo": "add", "puntos": [[43.348853, -8.406755], [43.348375, -8.406869]], "fondo": 3.5, "fuente": "Mapillary 822513301690909 (2015) y 109149114556902 (2015): Rúa Rafael Alberti, soportal con columnas"}
+  {"tipo": "add", "puntos": [[43.348853, -8.406755], [43.348375, -8.406869]], "fondo": 3.5, "fuente": "Mapillary 822513301690909 (2015) y 109149114556902 (2015): Rúa Rafael Alberti, soportal con columnas"},
+  {"tipo": "add", "puntos": [[43.337768, -8.392239], [43.337909, -8.392406]], "fondo": 3.5, "fuente": "Mapillary 278530823967016 (2020) y 308320930904214 (2020): Avenida de Montserrat, arcos sobre columnas"},
+  {"tipo": "add", "puntos": [[43.337454, -8.391916], [43.337578, -8.392045]], "fondo": 3.5, "fuente": "Mapillary 278530823967016 (2020) y 308320930904214 (2020): Avenida de Montserrat, arcos sobre columnas"},
+  {"tipo": "add", "puntos": [[43.33704, -8.391599], [43.337206, -8.391714]], "fondo": 3.5, "fuente": "Mapillary 2983777195175667 (2019) y 1000794777339578 (2020): Avenida de Montserrat, arcos sobre columnas"},
+  {"tipo": "add", "puntos": [[43.336582, -8.391386], [43.336752, -8.391458]], "fondo": 3.5, "fuente": "Mapillary 185925470070014 (2019): Avenida de Montserrat, arcos sobre columnas"}
 ]
