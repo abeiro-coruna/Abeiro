@@ -161,5 +161,11 @@
   {"tipo": "techo", "puntos": [[43.371013, -8.400969], [43.370968, -8.401043]], "fondo": 3, "fuente": "Mapillary 222169322692150 y 506523690712034 (2019): bajo abierto con pilar (posición aproximada)"},
   {"tipo": "techo", "puntos": [[43.374397, -8.402649], [43.374227, -8.402577]], "fondo": 3, "fuente": "Mapillary 530567411437843 (2019) y vecinas: bajo abierto sobre columnas, tras murete"},
   {"tipo": "techo", "puntos": [[43.351121, -8.409863], [43.350997, -8.409935]], "fondo": 3, "fuente": "Mapillary 918470198940781 y 3013342622220324 (2019): bajo retranqueado con columnas junto a O Castelo"},
-  {"tipo": "techo", "puntos": [[43.374456, -8.402469], [43.374519, -8.402647]], "fondo": 5, "fuente": "Mapillary 1444220062612681 (2019) y vecinas: paso bajo el edificio de la Plaza de España"}
+  {"tipo": "techo", "puntos": [[43.374456, -8.402469], [43.374519, -8.402647]], "fondo": 5, "fuente": "Mapillary 1444220062612681 (2019) y vecinas: paso bajo el edificio de la Plaza de España"},
+  {"tipo": "add", "puntos": [[43.370071, -8.405162], [43.370208, -8.405008], [43.370257, -8.404943], [43.370342, -8.404842]], "fondo": 3, "fuente": "Mapillary (2019): soportal de arcos y columnas en la avenida frente al mar, junto a la Telepizza"},
+  {"tipo": "add", "puntos": [[43.371291, -8.400453], [43.371433, -8.400171]], "fondo": 3, "fuente": "Mapillary (2019): soportal con columnas redondas del edificio rojo de la plazoleta"},
+  {"tipo": "add", "puntos": [[43.371542, -8.400402], [43.371618, -8.4003]], "fondo": 3, "fuente": "Mapillary (2019): soportal con pilar cuadrado junto a la plazoleta"},
+  {"tipo": "techo", "puntos": [[43.369952, -8.415386], [43.369979, -8.415223]], "fondo": 4, "fuente": "Mapillary 158229856202071 (2019) y vecinas: pórtico de arcos de la iglesia junto al paseo"},
+  {"tipo": "techo", "puntos": [[43.359811, -8.418438], [43.359865, -8.418321]], "fondo": 3, "fuente": "Mapillary 5818332691525267 (2019): pórtico con columnas de la parroquia"},
+  {"tipo": "techo", "puntos": [[43.350863, -8.393343], [43.350843, -8.393491]], "fondo": 3, "fuente": "Mapillary (2019): bajo abierto sobre pilares (posición aproximada)"}
 ]
