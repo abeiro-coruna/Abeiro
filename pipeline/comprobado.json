@@ -53,5 +53,18 @@
   {"tipo": "add", "puntos": [[43.372776, -8.433076], [43.372693, -8.43334]], "fondo": 3.5, "fuente": "Mapillary 193778165894935 (2015): Rúa Emilio González López (Matogrande), soportal de columnas"},
   {"tipo": "add", "puntos": [[43.373479, -8.43189], [43.37329, -8.432111]], "fondo": 3.5, "fuente": "Mapillary 2993738020950183 (2015) y 474700330622982 (2015): Rúa Emilio González López (Matogrande), soportal de arcos de ladrillo"},
   {"tipo": "add", "puntos": [[43.373472, -8.432673], [43.3736, -8.432496], [43.373708, -8.43237]], "fondo": 3.5, "fuente": "Mapillary 828952184496174 (2015) y 297108675342418 (2015): Rúa Emilio González López (Matogrande), soportal de columnas"},
-  {"tipo": "add", "puntos": [[43.372834, -8.436038], [43.372896, -8.436158], [43.372974, -8.436281]], "fondo": 3.5, "fuente": "Mapillary 178820034099287 (2015): Rúa Emilio González López (Matogrande), soportal de columnas"}
+  {"tipo": "add", "puntos": [[43.372834, -8.436038], [43.372896, -8.436158], [43.372974, -8.436281]], "fondo": 3.5, "fuente": "Mapillary 178820034099287 (2015): Rúa Emilio González López (Matogrande), soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.375694, -8.433784], [43.375691, -8.433642], [43.375678, -8.433438]], "fondo": 3.5, "fuente": "Mapillary 626250735440942 (2015) y 299080591778553 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.375624, -8.43304], [43.375552, -8.432717]], "fondo": 3.5, "fuente": "Mapillary 766714457316914 (2015) y 1179243215837441 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.375639, -8.434549], [43.37568, -8.434217]], "fondo": 3.5, "fuente": "Mapillary 299080591778553 (2015) y 889798721751588 (2015): Matogrande norte, soportal de columnas (ala este)"},
+  {"tipo": "add", "puntos": [[43.375463, -8.435253], [43.375558, -8.434938]], "fondo": 3.5, "fuente": "Mapillary 889798721751588 (2015): Matogrande norte, soportal de columnas (ala oeste)"},
+  {"tipo": "add", "puntos": [[43.375131, -8.435959], [43.375208, -8.435827], [43.375281, -8.435686]], "fondo": 3.5, "fuente": "Mapillary 1241853602884258 (2015) y 218433646320196 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.374765, -8.435665], [43.374584, -8.435906]], "fondo": 3.5, "fuente": "Mapillary 254744273100112 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.3748, -8.432264], [43.374898, -8.432365]], "fondo": 3.5, "fuente": "Mapillary 144089327722765 (2015): Matogrande norte, soportal con farmacia"},
+  {"tipo": "add", "puntos": [[43.375276, -8.433976], [43.375265, -8.434173], [43.375251, -8.434293]], "fondo": 3.5, "fuente": "Mapillary 1099806827184205 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.37523, -8.433236], [43.375251, -8.433387]], "fondo": 3.5, "fuente": "Mapillary 443989806694585 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.375026, -8.43255], [43.375111, -8.43273], [43.375147, -8.432836], [43.37519, -8.432998]], "fondo": 3.5, "fuente": "Mapillary 2581576195299862 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.375049, -8.431835], [43.374843, -8.431673]], "fondo": 3.5, "fuente": "Mapillary 463227848236691 (2015) y 1882947701863648 (2015): Matogrande norte, soportal de arcos de ladrillo"},
+  {"tipo": "add", "puntos": [[43.373958, -8.432162], [43.374113, -8.432097], [43.374223, -8.432075], [43.374288, -8.43207]], "fondo": 3.5, "fuente": "Mapillary 867187620678382 (2015): Matogrande norte, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.37539, -8.432308], [43.375244, -8.432063]], "fondo": 3.5, "fuente": "Mapillary 463227848236691 (2015): Matogrande norte, soportal de arcos de ladrillo"}
 ]
