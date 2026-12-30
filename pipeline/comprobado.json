@@ -120,5 +120,6 @@
   {"tipo": "add", "puntos": [[43.36837, -8.409041], [43.368298, -8.409323]], "fondo": 3.5, "fuente": "Mapillary 923303671769298 (2019): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
   {"tipo": "add", "puntos": [[43.36842, -8.408847], [43.36837, -8.409041]], "fondo": 3.5, "fuente": "Mapillary 923303671769298 (2019) y 562623054722691 (2020): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
   {"tipo": "add", "desde": [43.36261, -8.4092], "hasta": [43.362435, -8.40935], "fondo": 3.5, "fuente": "Mapillary 3874256842671741 (2019) y 4024615907624955 (2019): Rúa Enrique Dequidt junto a Praza do Libro, columnas redondas"},
-  {"tipo": "add", "puntos": [[43.34424, -8.38892], [43.343741, -8.389079]], "fondo": 3.5, "fuente": "Mapillary 457085632057880 (2019) y 2827406914139931 (2019): Hospital, marquesina peatonal frente al porche"}
+  {"tipo": "add", "puntos": [[43.34424, -8.38892], [43.343741, -8.389079]], "fondo": 3.5, "fuente": "Mapillary 457085632057880 (2019) y 2827406914139931 (2019): Hospital, marquesina peatonal frente al porche"},
+  {"tipo": "add", "puntos": [[43.369921, -8.399177], [43.36994, -8.399126], [43.370023, -8.398723]], "fondo": 3.5, "fuente": "Mapillary 322894119448194 (2019) y 1631675890366680 (2019) y 1179355649173971 (2019): Avenida da Mariña, soportal de piedra junto al callejón"}
 ]
