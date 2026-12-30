@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Abeiro</title>
+<meta name="claude:search" content="Mapa de soportales de A Coruña con previsión de lluvia y rutas a pie para mojarse lo menos posible. Eliges destino y ves qué tramos van a cubierto.">
+<meta name="description" content="Rutas a pie por A Coruña para mojarte lo menos posible: soportales, galerías y resguardo del viento.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14324a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abeiro">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" data-view="home">
+  <main id="map" aria-label="Mapa de A Coruña"></main>
+
+  <header id="top">
+    <button type="button" id="weather" aria-haspopup="dialog" aria-controls="forecast">
+      <canvas id="sky-canvas" aria-hidden="true"></canvas>
+      <span class="words">
+        <span id="sky-headline">Mirando el cielo…</span>
+        <span id="sky-sub">A Coruña</span>
+      </span>
+      <span id="sky-temp"></span>
+      <span id="rain-strip" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <div id="turn" role="status" aria-live="polite" hidden>
+    <span id="turn-icon"></span>
+    <span class="words">
+      <b id="turn-distance"></b>
+      <span id="turn-text"></span>
+      <small id="turn-then"></small>
+    </span>
+  </div>
+
+  <div id="fabs">
+    <button type="button" id="layers-button" class="fab" aria-label="Qué significan los colores" aria-expanded="false" aria-controls="layers" data-icon="layers"></button>
+    <button type="button" id="locate-button" class="fab" aria-label="Ir a mi ubicación" data-icon="locate"></button>
+  </div>
+
+  <div id="layers" hidden>
+    <p class="title">Qué te tapa</p>
+    <ul class="key">
+      <li class="k-arcade">Edificio con soportal</li>
+      <li class="k-partial">Con voladizos o galerías</li>
+      <li class="k-lee" id="key-lee">Resguardo del viento</li>
+    </ul>
+    <label class="check"><input type="checkbox" id="show-shelter" checked> Pintar el resguardo</label>
+  </div>
+
+  <section id="sheet" aria-label="Buscar y ver rutas" data-snap="peek">
+    <div id="grip"><button type="button" aria-label="Cambiar el tamaño del panel"><span></span></button></div>
+    <div id="scroll">
+
+      <div id="view-home" class="view">
+        <div class="box search" data-icon="search">
+          <input id="search" type="search" placeholder="¿A dónde vas?" aria-label="¿A dónde vas?" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        </div>
+        <ul class="suggestions" id="search-list" hidden></ul>
+        <div id="chips" aria-label="Destinos frecuentes"></div>
+        <button type="button" id="refuge" class="wide" data-icon="roof">Llévame bajo techo</button>
+        <p id="home-note" class="note">Escribe un destino o toca el mapa.</p>
+        <div id="recents" hidden>
+          <h2>Has ido hace poco</h2>
+          <ul id="recent-list"></ul>
+        </div>
+        <nav class="links">
+          <button type="button" id="open-edit" data-icon="edit">Corregir soportales</button>
+          <button type="button" id="open-about" data-icon="info">Qué sabe este mapa</button>
+        </nav>
+        <div id="install" hidden>
+          <p><b>Ponla en tu pantalla de inicio.</b> En Safari, toca Compartir y luego «Añadir a pantalla de inicio».</p>
+          <button type="button" id="install-close" aria-label="Cerrar aviso" data-icon="close"></button>
+        </div>
+      </div>
+
+      <div id="view-route" class="view" hidden>
+        <div class="ends">
+          <button type="button" id="route-back" class="bare" aria-label="Volver al inicio" data-icon="back"></button>
+          <div class="fields">
+            <div class="box from"><input id="from" type="search" placeholder="¿Desde dónde?" aria-label="Desde" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+            <ul class="suggestions" id="from-list" hidden></ul>
+            <div class="box to"><input id="to" type="search" placeholder="¿A dónde vas?" aria-label="Hasta" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+            <ul class="suggestions" id="to-list" hidden></ul>
+          </div>
+          <button type="button" id="swap" class="bare" aria-label="Invertir origen y destino" data-icon="swap"></button>
+        </div>
+        <div id="from-help" hidden>
+          <button type="button" id="use-here" class="wide" data-icon="locate">Salir desde mi ubicación</button>
+          <p class="note">O escribe la salida, o toca el mapa donde estás y elige «Salgo de aquí».</p>
+        </div>
+        <p id="route-note" class="note" role="status"></p>
+        <div id="options" role="radiogroup" aria-label="Elige camino"></div>
+        <div id="detail" hidden>
+          <div id="ribbon" role="img"></div>
+          <ul id="legend"></ul>
+          <p id="advice"></p>
+          <div class="actions">
+            <button type="button" id="go" class="primary" data-icon="walk">Empezar</button>
+            <button type="button" id="save-place" data-icon="star">Guardar</button>
+            <button type="button" id="share" data-icon="share">Compartir</button>
+          </div>
+          <div id="save-as" hidden>
+            <span>Guardar el destino como</span>
+            <button type="button" data-save="home" data-icon="home">Casa</button>
+            <button type="button" data-save="work" data-icon="work">Trabajo</button>
+            <button type="button" data-save="star" data-icon="star">Favorito</button>
+          </div>
+          <h2>Paso a paso</h2>
+          <ol id="steps"></ol>
+        </div>
+      </div>
+
+      <div id="view-nav" class="view" hidden>
+        <p class="eta"><b id="nav-time"></b><span id="nav-rest"></span></p>
+        <div id="nav-ribbon" aria-hidden="true"><span></span><i></i></div>
+        <p id="nav-status" class="note" role="status"></p>
+        <div class="actions">
+          <button type="button" id="nav-stop" class="danger" data-icon="close">Salir</button>
+          <button type="button" id="nav-follow" data-icon="locate">Centrar</button>
+          <button type="button" id="nav-voice" aria-pressed="false" data-icon="mute">Voz</button>
+        </div>
+      </div>
+
+      <div id="view-edit" class="view" hidden>
+        <div class="head"><h2>Corregir soportales</h2><button type="button" class="bare close-view" aria-label="Terminar de corregir" data-icon="close"></button></div>
+        <p id="editor-hint" role="status"></p>
+        <div class="segmented">
+          <button type="button" id="edit-add" aria-pressed="true">Aquí hay soportal</button>
+          <button type="button" id="edit-remove" aria-pressed="false">Aquí no hay</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="edit-undo">Deshacer</button>
+          <button type="button" id="edit-copy">Copiar mis correcciones</button>
+        </div>
+        <textarea id="edit-export" rows="4" hidden readonly aria-label="Tus correcciones"></textarea>
+      </div>
+
+      <div id="view-about" class="view" hidden>
+        <div class="head"><h2>Qué sabe este mapa</h2><button type="button" class="bare close-view" aria-label="Cerrar" data-icon="close"></button></div>
+        <p>Los soportales salen de los volúmenes de edificio con hueco debajo que hay en OpenStreetMap. Las galerías y balcones que sobresalen cuentan como media protección. El resguardo del viento es un cálculo a partir de la altura de los edificios.</p>
+        <p><strong>Faltan soportales.</strong> Según <a href="https://www.elidealgallego.com/a-coruna/2026-02-16/lluvia-constante-revela-falta-espacios-cubiertos-ciudad-837009.html" target="_blank" rel="noopener">El Ideal Gallego</a>, hay un tramo de casi 700 m en el Paseo Marítimo y otro muy largo, con huecos, en <button type="button" class="link" data-fly="Rúa Emilio González López">Emilio González López</button>. Si los conoces, márcalos con «Corregir soportales».</p>
+        <h3>Dónde hay más soportal en el mapa</h3>
+        <ol id="ranking"></ol>
+        <p class="note">Mapa: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps. Portales: CartoCiudad (IGN). Previsión: Open-Meteo. Mediciones: MeteoGalicia.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="forecast" role="dialog" aria-modal="true" aria-labelledby="forecast-title" hidden>
+    <div class="panel">
+      <div class="head">
+        <h2 id="forecast-title">El tiempo en A Coruña</h2>
+        <button type="button" id="forecast-close" class="bare" aria-label="Cerrar" data-icon="close"></button>
+      </div>
+      <p id="umbrella" data-icon="umbrella"><span></span></p>
+      <p id="measured" hidden></p>
+      <h3 id="rain-title">Lluvia en las próximas dos horas</h3>
+      <div id="rain-chart"></div>
+      <p id="rain-readout" class="note" role="status"></p>
+      <h3 id="hours-title">Próximas 24 horas</h3>
+      <div id="hours" tabindex="0" aria-label="Previsión hora a hora"></div>
+      <h3 id="days-title">Próximos días</h3>
+      <ul id="days"></ul>
+      <details id="manual">
+        <summary>Probar con otro tiempo</summary>
+        <div class="selects">
+          <label>Lluvia
+            <select id="manual-rain">
+              <option value="">La de la previsión</option>
+              <option value="0">No llueve</option>
+              <option value="0.5">Orballo</option>
+              <option value="1.5">Débil</option>
+              <option value="8">Moderada</option>
+              <option value="22">Fuerte</option>
+            </select>
+          </label>
+          <label>Viento desde
+            <select id="manual-dir">
+              <option value="">El de la previsión</option>
+              <option value="0">Norte</option>
+              <option value="45">Noreste</option>
+              <option value="90">Este</option>
+              <option value="135">Sureste</option>
+              <option value="180">Sur</option>
+              <option value="225">Suroeste</option>
+              <option value="270">Oeste</option>
+              <option value="315">Noroeste</option>
+            </select>
+          </label>
+          <label>Fuerza
+            <select id="manual-speed">
+              <option value="5">Calma</option>
+              <option value="20" selected>Brisa</option>
+              <option value="40">Fuerte</option>
+              <option value="65">Temporal</option>
+            </select>
+          </label>
+        </div>
+      </details>
+      <p id="source" class="note"></p>
+      <p class="note"><a href="https://www.meteogalicia.gal" target="_blank" rel="noopener">Previsión oficial y avisos en MeteoGalicia</a></p>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden><span></span><button type="button" hidden></button></div>
+  <div id="splash"><span class="arch"></span><p>Cargando la ciudad…</p></div>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="js/router.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/search.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/basemap.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/location.js"></script>
+<script src="js/forecast.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

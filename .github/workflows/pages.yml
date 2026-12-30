@@ -1,0 +1,36 @@
+# Publica la carpeta app/ en GitHub Pages cada vez que cambia.
+# Antes de la primera vez: Settings → Pages → Source → «GitHub Actions».
+name: Publicar la app
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'tests/**', 'tools/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pruebas
+        run: node --test tests/*.test.js && python3 -m unittest tests/test_observations.py
+      - name: Sellar la versión para el modo sin cobertura
+        run: python3 tools/stamp.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app
+      - id: deployment
+        uses: actions/deploy-pages@v5

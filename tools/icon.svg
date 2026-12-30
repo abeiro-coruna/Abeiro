@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b4257"/>
+      <stop offset="1" stop-color="#0b1d2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <!-- lluvia, inclinada por el viento del suroeste -->
+  <g stroke="#7fc0ff" stroke-width="11" stroke-linecap="round">
+    <path d="M160 92 142 132M234 70 216 110M310 90 292 130M372 82 354 122M126 130 108 170M204 138 186 178M272 134 254 174M344 140 326 180M410 128 392 168"/>
+  </g>
+  <!-- galería -->
+  <path d="M80 196h352v270H80z" fill="#f4f7f6"/>
+  <path d="M68 180h376v22H68z" fill="#c9d6d8"/>
+  <g fill="#ffd37a">
+    <path d="M106 222h44v40h-44zM234 222h44v40h-44zM362 222h44v40h-44z"/>
+  </g>
+  <g fill="#8fb0bd">
+    <path d="M170 222h44v40h-44zM298 222h44v40h-44z"/>
+  </g>
+  <!-- soportal -->
+  <g fill="#ffb81c">
+    <path d="M106 466V346a40 40 0 0 1 80 0v120zM216 466V346a40 40 0 0 1 80 0v120zM326 466V346a40 40 0 0 1 80 0v120z"/>
+  </g>
+  <path d="M0 466h512v46H0z" fill="#0b1d2b"/>
+</svg>
