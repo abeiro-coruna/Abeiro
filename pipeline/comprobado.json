@@ -1,6 +1,8 @@
 [
-  {"tipo": "add", "desde": [43.368746, -8.420396], "hasta": [43.368843, -8.419815], "fondo": 3.5,
-   "fuente": "Mapillary 565097418212808 y 183952100161426 (2019): Casa del Agua, fachada sobre columnas"},
-  {"tipo": "techo", "desde": [43.368843, -8.419815], "hasta": [43.368936, -8.419259], "fondo": 3.5,
-   "fuente": "Mapillary 848929242643639 y 313781090348673 (2019): Casa del Agua, mismo vuelo pero con un cristal delante"}
+  {"tipo": "add", "desde": [43.368746, -8.420396], "hasta": [43.368843, -8.419815], "fondo": 3.5, "fuente": "Mapillary 565097418212808 y 183952100161426 (2019): Casa del Agua, fachada sobre columnas"},
+  {"tipo": "techo", "desde": [43.368843, -8.419815], "hasta": [43.368936, -8.419259], "fondo": 3.5, "fuente": "Mapillary 848929242643639 y 313781090348673 (2019): Casa del Agua, mismo vuelo pero con un cristal delante"},
+  {"tipo": "add", "desde": [43.369509, -8.400123], "hasta": [43.369752, -8.399555], "fondo": 3.5, "fuente": "Wikimedia Commons «Casa Paredes 2026-08-10 3186.jpg»: Casas de Paredes, soportal de columnas al sur"},
+  {"tipo": "add", "desde": [43.369597, -8.400153], "hasta": [43.369502, -8.400088], "fondo": 3.5, "fuente": "Wikimedia Commons «Casa Paredes 2026-08-10 3186.jpg»: Casas de Paredes, soportal en el lado oeste"},
+  {"tipo": "techo", "desde": [43.370378, -8.39882], "hasta": [43.370474, -8.398361], "fondo": 3.5, "fuente": "Wikimedia Commons «Teatro Rosalía entrada.jpg» y «entrada 2»: arcos a Riego de Agua, con escalones"},
+  {"tipo": "techo", "desde": [43.371329, -8.396247], "hasta": [43.371275, -8.395469], "fondo": 3.5, "fuente": "Mapillary 291325629313875 (2016) y Wikimedia «Plaza de María Pita, La Coruña.jpg»: arcos del ayuntamiento"}
 ]
