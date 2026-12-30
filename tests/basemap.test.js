@@ -69,3 +69,22 @@ test('una tesela retirada ya no se pinta', () => {
   flush();
   assert.deepStrictEqual(names(), ['b']);
 });
+
+// Un cuadrado de 100 × 100 m como costa.
+const square = [0, 0, 100, 0, 100, 100, 0, 100];
+
+test('de la costa solo se traza lo que pasa por la tesela, sin cortar las esquinas', () => {
+  assert.deepStrictEqual(Basemap.edgesNear(square, 90, -10, 110, 10), [[0, 0, 100, 0, 100, 100]]);
+});
+
+test('una tesela lejos de la costa no traza nada, aunque esté dentro de tierra', () => {
+  assert.deepStrictEqual(Basemap.edgesNear(square, 40, 40, 60, 60), []);
+});
+
+test('cuenta el lado que cierra el anillo', () => {
+  assert.deepStrictEqual(Basemap.edgesNear(square, -10, 40, 10, 60), [[0, 100, 0, 0]]);
+});
+
+test('un lado que cruza la tesela entra aunque sus dos puntas queden fuera', () => {
+  assert.deepStrictEqual(Basemap.edgesNear(square, 40, -5, 60, 5), [[0, 0, 100, 0]]);
+});

@@ -55,6 +55,24 @@
     return odd;
   }
 
+  // Los tramos del borde de un anillo que pasan por una caja. La costa es un anillo enorme:
+  // trazarla entera en cada tesela era más de la mitad de lo que costaba pintarla.
+  function edgesNear(pts, x0, y0, x1, y1) {
+    const runs = [];
+    let run = null;
+    for (let i = 0; i < pts.length; i += 2) {
+      const j = (i + 2) % pts.length; // el último lado cierra el anillo
+      const ax = pts[i], ay = pts[i + 1], bx = pts[j], by = pts[j + 1];
+      if (Math.max(ax, bx) < x0 || Math.min(ax, bx) > x1 || Math.max(ay, by) < y0 || Math.min(ay, by) > y1) {
+        run = null;
+        continue;
+      }
+      if (!run) runs.push((run = [ax, ay]));
+      run.push(bx, by);
+    }
+    return runs;
+  }
+
   // Zona sin lluvia a sotavento de cada edificio: su huella arrastrada en la dirección del viento.
   function rainShadow(found, wind, px, py, size, ratio, colour) {
     const sheet = document.createElement('canvas');
@@ -299,9 +317,13 @@
         ctx.fillStyle = colour('--map-sea');
         ctx.fillRect(0, 0, size.x, size.y);
         // Aguas someras: un halo claro alrededor de la costa.
-        path(found.land);
         ctx.strokeStyle = colour('--map-shallow');
         ctx.lineWidth = Math.max(6, Math.min(26, 30 * sx));
+        const reach = ctx.lineWidth / 2 / Math.min(sx, sy) + 1; // lo que asoma el trazo desde fuera
+        ctx.beginPath();
+        for (const f of found.land || []) {
+          for (const pts of edgesNear(f.pts, nw.x - reach, se.y - reach, se.x + reach, nw.y + reach)) trace({ pts }, false);
+        }
         ctx.stroke();
         fill('land', colour('--map-land'));
         fill('green', colour('--map-green'));
@@ -431,5 +453,5 @@
     }
   }
 
-  root.Basemap = { create, paintQueue };
+  root.Basemap = { create, paintQueue, edgesNear };
 })(this);
