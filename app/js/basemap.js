@@ -188,6 +188,35 @@
     return placed;
   }
 
+  // ---- cola de pintado ------------------------------------------------------
+  // Pintar todas las teselas de golpe congela la pantalla (en un monitor son más de cien):
+  // se pintan unas pocas en cada fotograma, las más cercanas primero y nunca dos veces.
+  function paintQueue(draw, {
+    budget = 8, rank = () => 0, now = () => performance.now(), schedule = (fn) => requestAnimationFrame(fn),
+  } = {}) {
+    const pending = new Map(); // tesela → encargo
+    let waiting = false;
+    const ask = () => {
+      if (waiting || !pending.size) return;
+      waiting = true;
+      schedule(run);
+    };
+    function run() {
+      waiting = false;
+      const start = now();
+      for (const [tile, job] of [...pending].sort((a, b) => rank(a[1]) - rank(b[1]))) {
+        pending.delete(tile);
+        draw(tile, job);
+        if (now() - start >= budget) break;
+      }
+      ask();
+    }
+    return {
+      add(tile, job) { pending.set(tile, { ...pending.get(tile), ...job }); ask(); },
+      drop(tile) { pending.delete(tile); },
+    };
+  }
+
   // ---- capa -----------------------------------------------------------------
   function create(L, data, projection, landmarks = []) {
     let wind = null;
@@ -201,14 +230,44 @@
     };
 
     const Layer = L.GridLayer.extend({
-      createTile(coords) {
+      initialize(options) {
+        L.GridLayer.prototype.initialize.call(this, options);
+        this._queue = paintQueue((tile, { coords, done }) => {
+          if (!this._map) return;
+          this._paint(tile, coords);
+          if (done) done(null, tile);
+        }, { rank: ({ coords }) => this._distance(coords) });
+        this.on('tileunload', ({ tile }) => this._queue.drop(tile));
+      },
+
+      createTile(coords, done) {
         const size = this.getTileSize();
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         const tile = document.createElement('canvas');
         tile.width = size.x * ratio;
         tile.height = size.y * ratio;
+        this._queue.add(tile, { coords, done });
+        return tile;
+      },
+
+      // Vuelve a pintar las teselas que ya hay, sobre lo que tienen: así no parpadea.
+      repaint() {
+        for (const { el, coords } of Object.values(this._tiles || {})) this._queue.add(el, { coords });
+      },
+
+      // Del centro de la pantalla a la tesela; las de otro nivel de zoom, al final.
+      _distance(coords) {
+        const size = this.getTileSize();
+        const centre = this._map.project(this._map.getCenter(), coords.z);
+        const away = Math.hypot((coords.x + 0.5) * size.x - centre.x, (coords.y + 0.5) * size.y - centre.y);
+        return away + (coords.z === this._map.getZoom() ? 0 : 1e9);
+      },
+
+      _paint(tile, coords) {
+        const size = this.getTileSize();
+        const ratio = tile.width / size.x;
         const ctx = tile.getContext('2d');
-        ctx.scale(ratio, ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
         const nw = projection.toLocal(this._map.unproject([coords.x * size.x, coords.y * size.y], coords.z));
         const se = projection.toLocal(this._map.unproject([(coords.x + 1) * size.x, (coords.y + 1) * size.y], coords.z));
@@ -315,7 +374,6 @@
 
         if (!labelCache.has(z)) labelCache.set(z, placeLabels(z, sx, roads, landmarks));
         drawLabels(ctx, labelCache.get(z), size, px, py, colour);
-        return tile;
       },
     });
 
@@ -329,12 +387,12 @@
       if (on === shelterOn && JSON.stringify(rounded) === JSON.stringify(wind)) return;
       wind = rounded;
       shelterOn = on;
-      layer.redraw();
+      layer.repaint();
     };
     layer.restyle = () => {
       palette = new Map();
       labelCache.clear();
-      layer.redraw();
+      layer.repaint();
     };
     layer.buildingAt = ({ x, y }) => (collect(grid, x, y, x, y).buildings || []).find((f) => inside(f.pts, x, y)) || null;
     return layer;
@@ -373,5 +431,5 @@
     }
   }
 
-  root.Basemap = { create };
+  root.Basemap = { create, paintQueue };
 })(this);
