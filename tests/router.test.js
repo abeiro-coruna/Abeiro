@@ -181,3 +181,31 @@ test('no ofrece como distinta una ruta que moja casi lo mismo', () => {
   const options = R.alternatives(R.load(g), { x: 0, y: 0 }, { x: 1000, y: 0 });
   assert.deepStrictEqual(options.map((o) => o.kind), ['short', 'dry']);
 });
+
+// El rodeo cubierto es un túnel, no un soportal.
+const tunnel = () => {
+  const g = graph();
+  g.edges[2][5] = 0;
+  g.edges[2][10] = 1;
+  return g;
+};
+
+test('un túnel tapa la lluvia pero no se da por soportal', () => {
+  const r = R.route(R.load(tunnel()), A, B, { weight: 1 });
+  assert.deepStrictEqual(r.segments.map((s) => s.cls), ['open', 'passage', 'open']);
+  assert.deepStrictEqual(r.legs.map((l) => l.cls), ['open', 'passage', 'open']);
+  assert.strictEqual(Math.round(r.wet), 40);
+});
+
+test('el soportal más cercano nunca es un túnel', () => {
+  assert.strictEqual(R.nearestCover(R.load(tunnel()), { x: 0, y: 0 }), null);
+  assert.strictEqual(R.nearestCover(R.load(tunnel()), { x: 50, y: 20 }), null);
+});
+
+test('marcar a mano un soportal en un paso lo convierte, y borrar la marca lo devuelve', () => {
+  const net = R.load(tunnel());
+  R.applyUserArcades(net, [{ type: 'add', a: { x: 0, y: 20 }, b: { x: 100, y: 20 } }]);
+  assert.strictEqual(R.classOf(net.edges[2]), 'covered');
+  R.applyUserArcades(net, []);
+  assert.strictEqual(R.classOf(net.edges[2]), 'passage');
+});

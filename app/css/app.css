@@ -16,6 +16,7 @@
   --shadow: 0 6px 24px rgba(9, 36, 50, .18);
 
   --covered: #d98e00;
+  --passage: #b0428a;
   --partial: #f3cd66;
   --lee: #0e9f86;
   --open: #2563d9;
@@ -53,6 +54,7 @@
     --danger: #ff8d75;
     --shadow: 0 6px 24px rgba(0, 0, 0, .45);
     --covered: #c48000;
+    --passage: #b04088;
     --partial: #8c6d22;
     --lee: #0e9f86;
     --open: #3d7be8;
@@ -253,6 +255,7 @@ button svg { flex: none; }
 #ribbon i, #nav-ribbon span i { display: block; height: 100%; }
 #ribbon i + i { box-shadow: -2px 0 0 var(--paper); }
 .covered { background: var(--covered); }
+.passage { background: var(--passage); }
 .partial { background: repeating-linear-gradient(135deg, var(--partial) 0 4px, var(--covered) 4px 6px); }
 .lee { background: var(--lee); }
 .open { background: var(--open); }

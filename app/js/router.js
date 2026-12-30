@@ -18,7 +18,7 @@
     const adj = Array.from({ length: n }, () => []);
     const grid = new Map();
     const edges = json.edges.map((raw, id) => {
-      const [a, b, , cover, partial, kind, name, bearing, shadow, inner] = raw;
+      const [a, b, , cover, partial, kind, name, bearing, shadow, inner, passage] = raw;
       const pts = [[x[a], y[a]]];
       for (let i = 0; i < inner.length; i += 2) pts.push([inner[i] / 10, inner[i + 1] / 10]);
       pts.push([x[b], y[b]]);
@@ -37,6 +37,7 @@
         id, a, b, pts, acc, length: acc[acc.length - 1],
         cover: cover / 100, baseCover: cover / 100, partial: partial / 100,
         kind, name: name >= 0 ? json.names[name] : null, bearing, shadow,
+        passage: passage === 1, basePassage: passage === 1,
       };
     });
     markMainNetwork(n, adj, edges);
@@ -260,7 +261,7 @@
 
   // Con viento, además, puede quedar a sotavento de un edificio ('lee').
   function classOf(edge, wind) {
-    if (edge.cover >= 0.6) return 'covered';
+    if (edge.cover >= 0.6) return edge.passage ? 'passage' : 'covered'; // 'passage': túnel o paso cubierto
     if (edge.cover >= 0.25 || edge.partial >= 0.5) return 'partial';
     if (wind && wind.speed >= 8 && shelter(edge.shadow, wind.from, wind.speed) >= 0.5) return 'lee';
     return 'open';
@@ -348,7 +349,7 @@
   function nearestCover(net, from, wind = null, max = 700) {
     const start = nearest(net, from);
     if (!start) return null;
-    const covered = (e) => e.cover >= 0.6;
+    const covered = (e) => e.cover >= 0.6 && !e.passage; // un túnel no es un soportal
     const done = (pieces, edge) => {
       const summary = summarise(pieces, wind);
       return { ...summary, name: edge.name || 'Soportal', here: summary.length < 1 };
@@ -397,7 +398,10 @@
 
   // Correcciones del usuario: [{type:'add'|'remove', a:{x,y}, b:{x,y}}]
   function applyUserArcades(net, list) {
-    for (const e of net.edges) e.cover = e.baseCover;
+    for (const e of net.edges) {
+      e.cover = e.baseCover;
+      e.passage = e.basePassage;
+    }
     for (const item of list) {
       const a = [item.a.x, item.a.y];
       const b = [item.b.x, item.b.y];
@@ -418,6 +422,7 @@
         const share = inside / steps;
         if (!share) continue;
         e.cover = item.type === 'add' ? Math.max(e.cover, share) : e.cover * (1 - share);
+        if (item.type === 'add' && share >= 0.6) e.passage = false;
       }
     }
   }

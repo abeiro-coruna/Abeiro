@@ -125,3 +125,8 @@ test('una curva suave de la misma calle no es un giro', () => {
   };
   assert.deepStrictEqual(texts(bend), ['Sal por Rúa A', 'Has llegado']);
 });
+
+test('un túnel o paso cubierto se anuncia como tal, no como soportal', () => {
+  assert.deepStrictEqual(texts(straight(['Rúa A', 'open', 100], ['Paso sin nombre', 'passage', 60], ['Rúa A', 'open', 100])),
+    ['Sal por Rúa A', 'Entra en el paso cubierto', 'Sales del paso cubierto: sigue por Rúa A', 'Has llegado']);
+});

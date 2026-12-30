@@ -36,9 +36,11 @@
     const unnamed = leg.name === UNNAMED;
     const stairs = leg.name === 'Escaleras';
     const arcade = leg.cls === 'covered' && !unnamed && !stairs;
+    const passage = leg.cls === 'passage' && !stairs;
     const side = turn.endsWith('left') ? 'a la izquierda' : 'a la derecha';
     if (turn === 'start') {
       if (arcade) return `Sal por los soportales de ${leg.name}`;
+      if (passage) return 'Sal por el paso cubierto';
       if (stairs) return 'Sal por las escaleras';
       return unnamed ? 'Sigue la línea del mapa' : `Sal por ${leg.name}`;
     }
@@ -46,11 +48,14 @@
       if (stairs) return 'Sigue por las escaleras';
       if (arcade && previous.cls !== 'covered') return `Entra en los soportales de ${leg.name}`;
       if (arcade) return `Sigue por los soportales de ${leg.name}`;
+      if (passage) return previous.cls === 'passage' ? 'Sigue por el paso cubierto' : 'Entra en el paso cubierto';
+      if (previous.cls === 'passage') return unnamed ? 'Sales del paso cubierto: sigue recto' : `Sales del paso cubierto: sigue por ${leg.name}`;
       if (previous.cls === 'covered') return unnamed ? 'Sales de los soportales: sigue recto' : `Sales de los soportales: sigue por ${leg.name}`;
       return unnamed ? 'Sigue recto' : `Sigue recto por ${leg.name}`;
     }
     const start = turn === 'back' ? 'Da la vuelta' : turn.startsWith('slight') ? `Gira un poco ${side}` : `Gira ${side}`;
     if (arcade) return `${start}, a los soportales de ${leg.name}`;
+    if (passage) return `${start}, por el paso cubierto`;
     if (stairs) return `${start}, por las escaleras`;
     if (unnamed) return start;
     return `${start} ${turn === 'back' ? 'por' : 'en'} ${leg.name}`;
@@ -85,7 +90,8 @@
           return;
         }
         // Un cambio de tramo que no se nota al andar no merece un aviso.
-        const arcadeChange = (leg.cls === 'covered') !== (last.cls === 'covered');
+        const roof = (cls) => (cls === 'covered' || cls === 'passage' ? cls : '');
+        const arcadeChange = roof(leg.cls) !== roof(last.cls);
         if (leg.length < BRIEF / (arcadeChange ? 2 : 1)) return;
         if (!arcadeChange && (leg.name === last.name || leg.name === UNNAMED)) return;
       }

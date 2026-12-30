@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from shapely.geometry import box
+from shapely.geometry import LineString, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 import build_data  # noqa: E402
@@ -38,6 +38,17 @@ class SearchPlaces(unittest.TestCase):
     def test_los_sitios_principales_van_marcados(self):
         got = build_data.merge_places([["Praia de Riazor", "Playa", 1, 1]], [["Bar Pepe", "Bar", 2, 2]])
         self.assertEqual([p[4] for p in got], [1, 0])
+
+
+class Passages(unittest.TestCase):
+    def test_un_paso_cubierto_lejos_de_los_soportales_no_es_un_soportal(self):
+        def edge(y, fixed=False, arcade=False):
+            return dict(line=LineString([(0, y), (20, y)]), fixed=fixed, arcade=arcade, kind=1)
+
+        tunnel, under_arcade, arcade, street = edge(50, fixed=True), edge(2, fixed=True), edge(2, arcade=True), edge(90)
+        build_data.measure_cover([tunnel, under_arcade, arcade, street], [box(0, 0, 20, 4)], [])
+        self.assertEqual([e["passage"] for e in [tunnel, under_arcade, arcade, street]], [True, False, False, False])
+        self.assertEqual(tunnel["cover"], 1.0)
 
 
 if __name__ == "__main__":

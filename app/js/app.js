@@ -14,7 +14,7 @@
     ['Praza de Pontevedra', 'praza de pontevedra'], ['Marineda City', 'marineda city'],
   ];
   const NAMES = { short: 'Corta', balanced: 'Media', dry: 'Seca' };
-  const CLASSES = { covered: 'Soportal', partial: 'Voladizos', lee: 'Resguardo del viento', open: 'A la intemperie' };
+  const CLASSES = { covered: 'Soportal', passage: 'Túnel o paso cubierto', partial: 'Voladizos', lee: 'Resguardo del viento', open: 'A la intemperie' };
 
   function read(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }

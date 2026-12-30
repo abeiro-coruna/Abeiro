@@ -438,11 +438,14 @@ def measure_cover(edges, arcades, overhangs):
     over_tree = shapely.STRtree(overhangs)
     for e in edges:
         line = e["line"]
+        hit = [arcade_area[i] for i in arcade_tree.query(line, predicate="intersects")]
+        under = min(1.0, line.intersection(unary_union(hit)).length / line.length) if hit else 0.0
+        # Túneles y pasos cubiertos tapan la lluvia, pero solo son soportal si van bajo uno.
+        e["passage"] = bool(e["fixed"] and not e["arcade"] and under < 0.6)
         if e["fixed"] or e["arcade"]:
             e["cover"], e["partial"] = 1.0, 0.0
             continue
-        hit = [arcade_area[i] for i in arcade_tree.query(line, predicate="intersects")]
-        e["cover"] = min(1.0, line.intersection(unary_union(hit)).length / line.length) if hit else 0.0
+        e["cover"] = under
         samples = [line.interpolate(d) for d in np.arange(1.5, line.length, 3.0)] or [line.interpolate(0.5, normalized=True)]
         near = sum(1 for p in samples if len(over_tree.query(p, predicate="dwithin", distance=6.0)))
         e["partial"] = 0.0 if e["kind"] == 3 else near / len(samples)
@@ -547,6 +550,7 @@ def write_graph(edges, path):
         out.append([
             a, b, dm(e["line"].length), int(round(e["cover"] * 100)), int(round(e["partial"] * 100)),
             e["kind"], name(e["name"]), e["bearing"], e["shadow"], flat(coords[1:-1]),
+            *([1] if e["passage"] else []),
         ])
     data = {"origin": [LON0, LAT0], "scale": [MX, MY], "nodes": nodes, "names": names, "edges": out}
     with open(path, "w", encoding="utf-8") as f:
