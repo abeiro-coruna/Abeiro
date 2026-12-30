@@ -167,5 +167,8 @@
   {"tipo": "add", "puntos": [[43.371542, -8.400402], [43.371618, -8.4003]], "fondo": 3, "fuente": "Mapillary (2019): soportal con pilar cuadrado junto a la plazoleta"},
   {"tipo": "techo", "puntos": [[43.369952, -8.415386], [43.369979, -8.415223]], "fondo": 4, "fuente": "Mapillary 158229856202071 (2019) y vecinas: pórtico de arcos de la iglesia junto al paseo"},
   {"tipo": "techo", "puntos": [[43.359811, -8.418438], [43.359865, -8.418321]], "fondo": 3, "fuente": "Mapillary 5818332691525267 (2019): pórtico con columnas de la parroquia"},
-  {"tipo": "techo", "puntos": [[43.350863, -8.393343], [43.350843, -8.393491]], "fondo": 3, "fuente": "Mapillary (2019): bajo abierto sobre pilares (posición aproximada)"}
+  {"tipo": "techo", "puntos": [[43.350863, -8.393343], [43.350843, -8.393491]], "fondo": 3, "fuente": "Mapillary (2019): bajo abierto sobre pilares (posición aproximada)"},
+  {"tipo": "techo", "fondo": 3.5, "puntos": [[43.380568, -8.409153], [43.380636, -8.409239], [43.380723, -8.409333], [43.380827, -8.409423], [43.380984, -8.409525], [43.381122, -8.409586], [43.381311, -8.409629], [43.381405, -8.409636], [43.381518, -8.409629], [43.381624, -8.409611], [43.381737, -8.409576], [43.381839, -8.409532], [43.381893, -8.409501], [43.381859, -8.409406]], "fuente": "Mapillary 816658835921410 y 166554852084555 (2019): edificio curvo de arcos frente al mar, junto al tranvía"},
+  {"tipo": "add", "fondo": 3, "puntos": [[43.357358, -8.420237], [43.357554, -8.419778]], "fuente": "Mapillary 325537668937006 (2019): el soportal de la calle peatonal sigue hasta la esquina oeste"},
+  {"tipo": "techo", "fondo": 3.5, "puntos": [[43.366316, -8.402851], [43.366394, -8.402984], [43.366624, -8.402717]], "fuente": "Mapillary 1169343716865348 y 211024017334512 (2019): planta baja sobre pilares junto al puerto"}
 ]
