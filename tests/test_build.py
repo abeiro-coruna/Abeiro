@@ -71,6 +71,17 @@ class Checked(unittest.TestCase):
         self.assertAlmostEqual(walkways[0].area, length * 3, delta=1)
         self.assertAlmostEqual(roofs[0].area, length * 6, delta=1)
 
+    def test_una_fachada_curva_se_apunta_con_varios_puntos(self):
+        points = [[43.3600, -8.4100], [43.3600, -8.4096], [43.3604, -8.4096]]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "comprobado.json"
+            path.write_text(json.dumps([{"tipo": "add", "puntos": points, "fondo": 4, "fuente": "foto"}]), encoding="utf-8")
+            walkways, roofs = build_data.checked(path)
+        length = 0.0004 * build_data.MX + 0.0004 * build_data.MY
+        self.assertEqual([len(walkways), len(roofs)], [1, 0])
+        self.assertEqual(walkways[0].geom_type, "Polygon")
+        self.assertAlmostEqual(walkways[0].area, length * 4, delta=5)
+
     def test_bajo_un_soportal_comprobado_no_hay_pared(self):
         ground, heights = build_data.carve([box(0, 0, 40, 20), box(60, 0, 80, 20)], [12.0, 7.0], [box(0, 0, 40, 4)])
         self.assertEqual(heights, [12.0, 7.0])
@@ -80,7 +91,7 @@ class Checked(unittest.TestCase):
         for entry in json.loads(build_data.CHECKED.read_text(encoding="utf-8")):
             self.assertIn(entry["tipo"], ("add", "techo"))
             self.assertTrue(entry["fuente"])
-            for lat, lng in (entry["desde"], entry["hasta"]):
+            for lat, lng in entry.get("puntos") or (entry["desde"], entry["hasta"]):
                 self.assertTrue(43.29 < lat < 43.41 and -8.49 < lng < -8.34, entry)
 
 

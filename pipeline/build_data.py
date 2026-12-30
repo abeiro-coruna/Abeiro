@@ -11,7 +11,8 @@ Con --catastro se añaden además los recintos rotulados SOP (soportal) o PJE
 Lo que OpenStreetMap no tiene y se ha comprobado en una foto va en
 comprobado.json: "add" es un soportal por el que se pasa (crea camino) y "techo"
 uno que solo tapa. desde/hasta son [lat, lng] por el centro de lo cubierto, como
-en las correcciones que copia la app; "fondo" es el ancho en metros (3 si falta).
+en las correcciones que copia la app; "fondo" es el ancho en metros (3 si falta). Una fachada curva
+o en esquina va con "puntos": la lista de [lat, lng] que la recorre.
 """
 import argparse
 import json
@@ -190,8 +191,9 @@ def checked(path):
     """Lo comprobado en fotos: (soportales por los que se pasa, techos que solo tapan)."""
     walkways, roofs = [], []
     for entry in json.loads(Path(path).read_text(encoding="utf-8")):
-        line = to_local(LineString([(lng, lat) for lat, lng in (entry["desde"], entry["hasta"])]))
-        strip = line.buffer(entry.get("fondo", 3) / 2, cap_style="flat")
+        points = entry.get("puntos") or (entry["desde"], entry["hasta"])
+        line = to_local(LineString([(lng, lat) for lat, lng in points]))
+        strip = line.buffer(entry.get("fondo", 3) / 2, cap_style="flat", join_style="mitre")
         {"add": walkways, "techo": roofs}[entry["tipo"]].append(strip)
     return walkways, roofs
 
