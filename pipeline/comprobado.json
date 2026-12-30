@@ -129,5 +129,10 @@
   {"tipo": "add", "puntos": [[43.371494, -8.40383], [43.372016, -8.403436]], "fondo": 3.5, "fuente": "Mapillary 1269414793460783 (2019) y fotos vecinas: Barrié de la Maza, soportal de pilares del bloque de miradores"},
   {"tipo": "techo", "puntos": [[43.376064, -8.425863], [43.376176, -8.425567]], "fondo": 10, "fuente": "Mapillary 144696911030342 (2019) y fotos vecinas: Gerardo Porto, edificio levantado sobre columnas con calle por debajo"},
   {"tipo": "add", "puntos": [[43.370047, -8.419934], [43.370024, -8.419952], [43.369845, -8.4199]], "fondo": 3, "fuente": "Mapillary 1162889310898780 (2019) y fotos vecinas: Praza da Mariña Mercante, soportal de pilares de piedra"},
-  {"tipo": "add", "puntos": [[43.325417, -8.385485], [43.325218, -8.385305]], "fondo": 3, "fuente": "Mapillary 807546793532225 (2019) y 477477669979960 (2016): Alcalde Electo Carballo, casa azul con arcos de piedra"}
+  {"tipo": "add", "puntos": [[43.325417, -8.385485], [43.325218, -8.385305]], "fondo": 3, "fuente": "Mapillary 807546793532225 (2019) y 477477669979960 (2016): Alcalde Electo Carballo, casa azul con arcos de piedra"},
+  {"tipo": "add", "puntos": [[43.373114, -8.433436], [43.373214, -8.433159]], "fondo": 3.5, "fuente": "Mapillary 740254703305997: Emilio González López: bloque sobre columnas, fachada sur"},
+  {"tipo": "add", "puntos": [[43.37259, -8.433818], [43.372555, -8.434108]], "fondo": 3.5, "fuente": "Mapillary 925181768263602: Emilio González López: ala oeste sobre columnas"},
+  {"tipo": "add", "puntos": [[43.373061, -8.432454], [43.372937, -8.432688]], "fondo": 3.5, "fuente": "Mapillary 1272626386489897: Emilio González López: bloque sobre columnas"},
+  {"tipo": "techo", "puntos": [[43.364629, -8.408667], [43.364801, -8.408329]], "fondo": 3.5, "fuente": "Mapillary 466302444596391 y 760781284587185 (2019): Rúa Ferrol, edificio levantado sobre columnas"},
+  {"tipo": "techo", "puntos": [[43.358666, -8.40589], [43.358658, -8.405844], [43.358617, -8.405834]], "fondo": 3.5, "fuente": "Mapillary 499215938181905 y 300376208371267 (2020): Falperra, porche redondo sobre columnas del edificio de cristal"}
 ]
