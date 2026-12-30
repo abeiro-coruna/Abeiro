@@ -839,7 +839,7 @@
   // ---- tocar el mapa --------------------------------------------------------
   function describeBuilding(building) {
     if (!building) return null;
-    const what = ['Este edificio no tiene soportal', 'Tiene voladizos o galerías: tapan a medias', 'Tiene soportal'][building.cls];
+    const what = ['No me consta que aquí haya techo. Si lo hay, márcalo en «Falta un soportal»', 'Tiene voladizos o galerías: tapan a medias', 'Tiene soportal o un techo a la entrada'][building.cls];
     const off = Router.shadowOffset(weather().conditions.wind, building.height);
     const lee = off && off.length >= 3 ? ` Con este viento resguarda unos ${Math.round(off.length)} m al otro lado.` : '';
     return el('p', { textContent: `${what}.${lee}` });

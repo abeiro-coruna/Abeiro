@@ -80,10 +80,10 @@ def fold(text):
 
 # ---------------------------------------------------------------- edificios
 def building_layers(raw):
-    """Huella en planta baja (con altura) y volúmenes volados."""
+    """Huella en planta baja (con altura), volúmenes volados y marquesinas abiertas."""
     buildings = load(raw, "building", ["geometry", "has_parts", "class", "height", "num_floors", "min_floor"])
     parts = load(raw, "building_part", ["geometry", "height", "num_floors", "min_floor", "min_height"])
-    ground, heights, over = [], [], []
+    ground, heights, over, shelters = [], [], [], []
 
     def height_of(row):
         if row.get("height"):
@@ -97,6 +97,8 @@ def building_layers(raw):
     for row in buildings:
         if row["class"] == "roof":
             over.extend(polygons(row["geom"]))
+        elif row["class"] == "shelter":
+            shelters.extend(polygons(row["geom"]))
         elif not row["has_parts"]:
             if raised(row):
                 over.extend(polygons(row["geom"]))
@@ -111,19 +113,27 @@ def building_layers(raw):
             for poly in polygons(row["geom"]):
                 ground.append(poly)
                 heights.append(height_of(row))
-    return ground, heights, over
+    return ground, heights, over, shelters
 
 
 def cover_classes(outlines, arcades, overhangs):
     """2 = edificio con soportal, 1 = con voladizos o galerías, 0 = no tapa."""
     arcade_tree, over_tree = shapely.STRtree(arcades), shapely.STRtree(overhangs)
-    classes = []
+    # Primero, lo que cada edificio tiene encima de su huella: ese soportal ya tiene dueño.
+    covered, owned = [], set()
     for poly in outlines:
-        under = sum(poly.intersection(arcades[i]).area for i in arcade_tree.query(poly, predicate="intersects"))
-        if under >= 4:
+        under = {int(i): poly.intersection(arcades[i]).area for i in arcade_tree.query(poly, predicate="intersects")}
+        covered.append(sum(under.values()) >= 4)
+        owned.update(i for i, area in under.items() if area >= 4)
+    classes = []
+    for poly, has_arcade in zip(outlines, covered):
+        reach = poly.buffer(0.8)
+        # Un techo que sobresale de la fachada (una marquesina en la entrada) no está en la huella.
+        attached = sum(reach.intersection(arcades[i]).area
+                       for i in arcade_tree.query(reach, predicate="intersects") if int(i) not in owned)
+        if has_arcade or attached >= 4:
             classes.append(2)
             continue
-        reach = poly.buffer(0.8)
         jut = sum(reach.intersection(overhangs[i]).area for i in over_tree.query(reach, predicate="intersects"))
         classes.append(1 if jut >= 1 else 0)
     return classes
@@ -138,7 +148,7 @@ def building_outlines(raw):
         tallest[row["building_id"]] = max(tallest[row["building_id"]], height)
     outlines, heights = [], []
     for row in load(raw, "building", ["id", "geometry", "class", "height", "num_floors"]):
-        if row["class"] == "roof":
+        if row["class"] in ("roof", "shelter"):
             continue
         floors = row.get("num_floors")
         height = tallest.get(row["id"]) or row.get("height") or (floors * 3.1 + 1 if floors else 10.0)
@@ -716,14 +726,17 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     print("edificios…", flush=True)
-    ground, heights, over = building_layers(args.raw)
+    ground, heights, over, shelters = building_layers(args.raw)
     pieces = open_overhangs(over, ground)
     arcades, overhangs = classify(pieces)
     if args.catastro:
         official = catastro_arcades(args.catastro)
         arcades = polygons(unary_union(arcades + official))
         print(f"  catastro: {len(official)} recintos SOP/PJE")
-    print(f"  soportales: {len(arcades)}   voladizos: {len(overhangs)}", flush=True)
+    # Las marquesinas tapan y se pintan, pero no abren caminos nuevos: muchas están en recintos cerrados.
+    canopies = classify(open_overhangs(shelters, ground))[0]
+    roofed = polygons(unary_union(arcades + canopies))
+    print(f"  soportales: {len(arcades)}   marquesinas: {len(canopies)}   voladizos: {len(overhangs)}", flush=True)
 
     ground_tree = shapely.STRtree(ground)
     print("red peatonal…", flush=True)
@@ -747,12 +760,12 @@ def main():
     print(f"  tramos: {len(edges)}", flush=True)
 
     print("cobertura y sombra de lluvia…", flush=True)
-    measure_cover(edges, arcades, overhangs)
+    measure_cover(edges, roofed, overhangs)
     measure_shadow(edges, ground, heights, ground_tree)
     give_names(edges, plazas)
 
     nodes, count = write_graph(edges, f"{args.out}/graph.json")
-    write_map(args.raw, f"{args.out}/map.json", arcades, overhangs, segments)
+    write_map(args.raw, f"{args.out}/map.json", roofed, overhangs, segments)
     write_search(args.raw, f"{args.out}/search.json", edges)
 
     totals = defaultdict(float)

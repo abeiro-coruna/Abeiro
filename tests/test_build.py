@@ -1,7 +1,10 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
+import pyarrow as pa
+import pyarrow.parquet as pq
 from shapely.geometry import LineString, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
@@ -20,6 +23,35 @@ class CoverClasses(unittest.TestCase):
         neighbour = box(20, 0, 40, 12)
         got = build_data.cover_classes([neighbour], [box(0, 0, 20, 4)], [])
         self.assertEqual(got, [0])
+
+
+    def test_un_techo_grande_pegado_a_la_fachada_tambien_tapa(self):
+        house = box(0, 0, 12, 10)
+        canopy = box(2, -4, 10, 0)  # delante de la puerta: sobresale, no está dentro de la huella
+        self.assertEqual(build_data.cover_classes([house], [canopy], []), [2])
+
+    def test_el_soportal_de_un_edificio_no_marca_al_que_tiene_al_lado(self):
+        owner, neighbour = box(0, 0, 20, 12), box(20, 0, 40, 12)
+        arcade = box(0, 0, 20, 8)  # es del primero; el segundo lo toca 8 m
+        self.assertEqual(build_data.cover_classes([owner, neighbour], [arcade], []), [2, 0])
+
+
+class OpenRoofs(unittest.TestCase):
+    def test_una_marquesina_no_es_un_edificio_macizo(self):
+        def shape(east):
+            return box(build_data.LON0 + east, build_data.LAT0, build_data.LON0 + east + 1e-4, build_data.LAT0 + 1e-4).wkb
+
+        with tempfile.TemporaryDirectory() as raw:
+            columns = dict(height=pa.float64(), num_floors=pa.int64(), min_floor=pa.int64())
+            rows = [{"id": k, "geometry": shape(i * 1e-3), "class": k, "has_parts": False} for i, k in enumerate(["apartments", "shelter", "roof"])]
+            schema = pa.schema([("id", pa.string()), ("geometry", pa.binary()), ("class", pa.string()), ("has_parts", pa.bool_()), *columns.items()])
+            pq.write_table(pa.Table.from_pylist(rows, schema=schema), f"{raw}/building.parquet")
+            part = pa.schema([("geometry", pa.binary()), ("building_id", pa.string()), ("min_height", pa.float64()), *columns.items()])
+            pq.write_table(pa.Table.from_pylist([], schema=part), f"{raw}/building_part.parquet")
+
+            ground, _, over, shelters = build_data.building_layers(raw)
+            outlines, _ = build_data.building_outlines(raw)
+        self.assertEqual([len(ground), len(over), len(shelters), len(outlines)], [1, 1, 1, 1])
 
 
 class SearchPlaces(unittest.TestCase):
