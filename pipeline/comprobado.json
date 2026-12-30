@@ -103,5 +103,22 @@
   {"tipo": "add", "puntos": [[43.370275, -8.416606], [43.370335, -8.416787]], "fondo": 3.5, "fuente": "Mapillary 2848220105494433 (2019) y 136682235107074 (2019): Paseo de Ronda, soportal de columnas"},
   {"tipo": "add", "puntos": [[43.370189, -8.416391], [43.370276, -8.416608]], "fondo": 3.5, "fuente": "Mapillary 136682235107074 (2019): Paseo de Ronda, soportal de columnas"},
   {"tipo": "add", "puntos": [[43.370051, -8.416113], [43.37019, -8.416393]], "fondo": 3.5, "fuente": "Mapillary 136682235107074 (2019) y 773970783316598 (2019): Paseo de Ronda, soportal de columnas"},
-  {"tipo": "add", "puntos": [[43.374728, -8.401193], [43.374649, -8.401689]], "fondo": 3.5, "fuente": "Mapillary 497598211287493 (2019) y 551549505858475 (2019): Rúa Curros Enríquez, soportal bajo el edificio claro"}
+  {"tipo": "add", "puntos": [[43.374728, -8.401193], [43.374649, -8.401689]], "fondo": 3.5, "fuente": "Mapillary 497598211287493 (2019) y 551549505858475 (2019): Rúa Curros Enríquez, soportal bajo el edificio claro"},
+  {"tipo": "techo", "puntos": [[43.357785, -8.423252], [43.358147, -8.422394]], "fondo": 3.5, "fuente": "Mapillary 316786779824852 (2019) y 963609254384301 (2019): Avenida de Fisterra, columnata alta del edificio público"},
+  {"tipo": "add", "puntos": [[43.343771, -8.389196], [43.344572, -8.388952], [43.34483, -8.388866], [43.344929, -8.388842]], "fondo": 3.5, "fuente": "Mapillary 749980819031855 (2019) y 516845006365147 (2019): Hospital, porche de columnas junto a la entrada"},
+  {"tipo": "add", "puntos": [[43.374832, -8.428516], [43.374636, -8.428537]], "fondo": 3.5, "fuente": "Mapillary 466323094426724 (2015): Praza curva de Matogrande, soportal de columnas altas"},
+  {"tipo": "add", "puntos": [[43.369861, -8.416502], [43.369835, -8.416652]], "fondo": 3.5, "fuente": "Mapillary 889321098328255 (2019) y 2098567170285580 (2019): Rúa P. José Álvarez Cabeza, soportal elevado"},
+  {"tipo": "add", "puntos": [[43.36995, -8.415984], [43.369861, -8.416502]], "fondo": 3.5, "fuente": "Mapillary 889321098328255 (2019) y 2098567170285580 (2019): Rúa P. José Álvarez Cabeza, soportal elevado"},
+  {"tipo": "add", "puntos": [[43.346104, -8.397921], [43.345583, -8.397227]], "fondo": 3.5, "fuente": "Mapillary 457267418680551 (2015) y 176945647634253 (2015): Avenida de Lamadosa, soportal de pilares blancos"},
+  {"tipo": "add", "puntos": [[43.345962, -8.399631], [43.346321, -8.399642]], "fondo": 3.5, "fuente": "Mapillary 905493970230965 (2020) y 140696434749336 (2020): Avenida da Concordia, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.346374, -8.399632], [43.346482, -8.399636]], "fondo": 3.5, "fuente": "Mapillary 905493970230965 (2020) y 140696434749336 (2020): Avenida da Concordia, soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.368152, -8.410066], [43.36812, -8.410284]], "fondo": 3.5, "fuente": "Mapillary 308932140843070 (2019): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.36818, -8.409943], [43.368161, -8.410061]], "fondo": 3.5, "fuente": "Mapillary 308932140843070 (2019): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.368215, -8.409695], [43.368173, -8.409933]], "fondo": 3.5, "fuente": "Mapillary 269409138209391 (2019): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.368264, -8.409459], [43.368215, -8.409694]], "fondo": 3.5, "fuente": "Mapillary 269409138209391 (2019) y 220313196315502 (2019): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.368298, -8.409323], [43.368264, -8.409458]], "fondo": 3.5, "fuente": "Mapillary 971788630027825 (2019): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.36837, -8.409041], [43.368298, -8.409323]], "fondo": 3.5, "fuente": "Mapillary 923303671769298 (2019): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
+  {"tipo": "add", "puntos": [[43.36842, -8.408847], [43.36837, -8.409041]], "fondo": 3.5, "fuente": "Mapillary 923303671769298 (2019) y 562623054722691 (2020): Avenida Barrié de la Maza (Riazor), soportal de columnas"},
+  {"tipo": "add", "desde": [43.36261, -8.4092], "hasta": [43.362435, -8.40935], "fondo": 3.5, "fuente": "Mapillary 3874256842671741 (2019) y 4024615907624955 (2019): Rúa Enrique Dequidt junto a Praza do Libro, columnas redondas"},
+  {"tipo": "add", "puntos": [[43.34424, -8.38892], [43.343741, -8.389079]], "fondo": 3.5, "fuente": "Mapillary 457085632057880 (2019) y 2827406914139931 (2019): Hospital, marquesina peatonal frente al porche"}
 ]
