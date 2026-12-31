@@ -1,6 +1,6 @@
 // Guarda la app y el mapa para que funcionen sin cobertura. La previsión va siempre a la red.
 // VERSION y FILES los escribe tools/stamp.py a partir del contenido: no se editan a mano.
-const VERSION = '76bd6a83a242';
+const VERSION = '24cad2e0cc80';
 const FILES = ['./', 'css/app.css', 'data/graph.json', 'data/map.json', 'data/ranking.json', 'data/search.json', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'img/plano.svg', 'img/satelite.jpg', 'index.html', 'js/app.js', 'js/basemap.js', 'js/forecast.js', 'js/icons.js', 'js/location.js', 'js/nav.js', 'js/report.js', 'js/router.js', 'js/search.js', 'js/sheet.js', 'js/sky.js', 'js/weather.js', 'manifest.webmanifest', 'vendor/fonts/display-800.woff2', 'vendor/fonts/text-400.woff2', 'vendor/fonts/text-700.woff2', 'vendor/leaflet.css', 'vendor/leaflet.js'];
 const CACHE = `soportales-${VERSION}`;
 
