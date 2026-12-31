@@ -88,3 +88,63 @@ test('cuenta el lado que cierra el anillo', () => {
 test('un lado que cruza la tesela entra aunque sus dos puntas queden fuera', () => {
   assert.deepStrictEqual(Basemap.edgesNear(square, 40, -5, 60, 5), [[0, 0, 100, 0]]);
 });
+
+// ---- foto aérea -------------------------------------------------------------
+// Un lienzo que apunta lo que se pinta y con qué color; un Leaflet y un DOM mínimos.
+function recorder(calls) {
+  const state = { fillStyle: '', strokeStyle: '' };
+  return new Proxy(state, {
+    get(target, key) {
+      if (key in target) return target[key];
+      if (key === 'measureText') return () => ({ width: 10 });
+      return () => calls.push({ op: key, fill: target.fillStyle, stroke: target.strokeStyle });
+    },
+  });
+}
+
+function paintedTile() {
+  global.window = { devicePixelRatio: 1 };
+  global.getComputedStyle = () => ({ getPropertyValue: (name) => name }); // cada color se llama como su variable
+  global.document = { documentElement: {}, createElement: () => ({ getContext: () => recorder([]) }) };
+  function Base() {}
+  Object.assign(Base.prototype, { initialize() {}, on() {}, getTileSize: () => ({ x: 256, y: 256 }) });
+  const L = {
+    GridLayer: Object.assign(Base, {
+      extend(methods) {
+        function Layer(options) { this.initialize(options); }
+        Layer.prototype = Object.assign(Object.create(Base.prototype), methods);
+        return Layer;
+      },
+    }),
+  };
+  const square = [0, 0, 1000, 0, 1000, -1000, 0, -1000]; // 100 m de lado
+  const data = { land: [square], green: [], beach: [], water: [], overhangs: [], arcades: [square], buildings: [[0, 10, square], [2, 10, square]], roads: [[2, 'Rúa', [0, -500, 2000, -500]]], shelters: [] };
+  const layer = Basemap.create(L, data, { toLocal: ([x, y]) => ({ x, y: -y }) });
+  layer._map = { unproject: (point) => point };
+  return { layer, paint() { const calls = []; layer._paint({ width: 256, getContext: () => recorder(calls) }, { x: 0, y: 0, z: 17 }); return calls; } };
+}
+
+const used = (calls, colour) => calls.some((c) => (c.op.startsWith('fill') && c.fill === colour) || (c.op === 'stroke' && c.stroke === colour));
+
+test('sin foto se pinta el plano entero', () => {
+  const calls = paintedTile().paint();
+  for (const colour of ['--map-sea', '--map-land', '--map-road', '--map-building', '--house-arcade']) assert.ok(used(calls, colour), colour);
+});
+
+test('con foto aérea solo queda lo que tapa, sobre un fondo transparente', () => {
+  const { layer, paint } = paintedTile();
+  layer.setPhoto(true);
+  const calls = paint();
+  assert.strictEqual(calls.find((c) => c.op !== 'setTransform').op, 'clearRect', 'borra lo que hubiera antes de pintar');
+  for (const colour of ['--map-sea', '--map-land', '--map-road', '--map-building']) assert.ok(!used(calls, colour), colour);
+  for (const colour of ['--arcade', '--arcade-line', '--house-arcade']) assert.ok(used(calls, colour), colour);
+  layer.setPhoto(false);
+  assert.ok(used(paint(), '--map-land'), 'al quitar la foto vuelve el plano');
+});
+
+test('la foto aérea es la oficial del IGN y lleva su crédito', () => {
+  let asked;
+  Basemap.photo({ tileLayer: (url, options) => (asked = { url, options }) });
+  assert.match(asked.url, /^https:\/\/www\.ign\.es\/wmts\/pnoa-ma\?.*TILEMATRIX=\{z\}.*TILEROW=\{y\}.*TILECOL=\{x\}/);
+  assert.match(asked.options.attribution, /PNOA.*IGN.*CC BY 4\.0/);
+});

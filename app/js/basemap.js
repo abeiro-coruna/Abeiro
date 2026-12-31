@@ -239,6 +239,7 @@
   function create(L, data, projection, landmarks = []) {
     let wind = null;
     let shelterOn = true;
+    let photoOn = false;
     const { grid, roads } = prepare(data);
     const labelCache = new Map();
     let palette = new Map();
@@ -312,43 +313,47 @@
           ctx.fill();
         };
 
+        ctx.clearRect(0, 0, size.x, size.y); // al repintar sobre la tesela no debe quedar nada de antes
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.fillStyle = colour('--map-sea');
-        ctx.fillRect(0, 0, size.x, size.y);
-        // Aguas someras: un halo claro alrededor de la costa.
-        ctx.strokeStyle = colour('--map-shallow');
-        ctx.lineWidth = Math.max(6, Math.min(26, 30 * sx));
-        const reach = ctx.lineWidth / 2 / Math.min(sx, sy) + 1; // lo que asoma el trazo desde fuera
-        ctx.beginPath();
-        for (const f of found.land || []) {
-          for (const pts of edgesNear(f.pts, nw.x - reach, se.y - reach, se.x + reach, nw.y + reach)) trace({ pts }, false);
-        }
-        ctx.stroke();
-        fill('land', colour('--map-land'));
-        fill('green', colour('--map-green'));
-        fill('beach', colour('--map-beach'));
-        fill('water', colour('--map-sea'));
+        // Con la foto aérea debajo solo se dibuja lo que la foto no cuenta: qué tapa y los nombres.
+        if (!photoOn) {
+          ctx.fillStyle = colour('--map-sea');
+          ctx.fillRect(0, 0, size.x, size.y);
+          // Aguas someras: un halo claro alrededor de la costa.
+          ctx.strokeStyle = colour('--map-shallow');
+          ctx.lineWidth = Math.max(6, Math.min(26, 30 * sx));
+          const reach = ctx.lineWidth / 2 / Math.min(sx, sy) + 1; // lo que asoma el trazo desde fuera
+          ctx.beginPath();
+          for (const f of found.land || []) {
+            for (const pts of edgesNear(f.pts, nw.x - reach, se.y - reach, se.x + reach, nw.y + reach)) trace({ pts }, false);
+          }
+          ctx.stroke();
+          fill('land', colour('--map-land'));
+          fill('green', colour('--map-green'));
+          fill('beach', colour('--map-beach'));
+          fill('water', colour('--map-sea'));
 
-        const roadWidth = (w) => Math.max(z >= 16 ? [3, 7, 10, 13][w] * sx : [0.5, 1, 2, 3][w] * (z - 12) * 0.6, 0.5);
-        for (const [style, extra] of [[colour('--map-casing'), 2], [colour('--map-road'), 0]]) {
-          ctx.strokeStyle = style;
-          for (let w = 0; w <= 3; w++) {
-            if (w === 0 && z < 16) continue;
-            path((found.roads || []).filter((f) => f.width === w), false);
-            ctx.lineWidth = roadWidth(w) + extra;
-            ctx.stroke();
+          const roadWidth = (w) => Math.max(z >= 16 ? [3, 7, 10, 13][w] * sx : [0.5, 1, 2, 3][w] * (z - 12) * 0.6, 0.5);
+          for (const [style, extra] of [[colour('--map-casing'), 2], [colour('--map-road'), 0]]) {
+            ctx.strokeStyle = style;
+            for (let w = 0; w <= 3; w++) {
+              if (w === 0 && z < 16) continue;
+              path((found.roads || []).filter((f) => f.width === w), false);
+              ctx.lineWidth = roadWidth(w) + extra;
+              ctx.stroke();
+            }
           }
         }
 
         if (z >= 16 && shelterOn && wind && found.buildings) {
-          ctx.globalAlpha = 0.34;
+          ctx.globalAlpha = photoOn ? 0.18 : 0.34;
           ctx.drawImage(rainShadow(found.buildings, wind, px, py, size, ratio, colour), 0, 0, size.x, size.y);
           ctx.globalAlpha = 1;
         }
 
         if (z >= 14 && found.buildings) {
-          if (z >= 16) {
+          if (z >= 16 && !photoOn) {
             // Sombra arrojada según la altura: da relieve sin mover la huella.
             ctx.beginPath();
             for (const f of found.buildings) {
@@ -359,14 +364,18 @@
             ctx.fill();
           }
           // Cada edificio según lo que tapa: soportal, voladizo o nada.
-          for (const [cls, style, line, weight] of [
-            [0, '--map-building', '--map-building-line', 0.8],
-            [1, '--house-partial', '--house-partial-line', 1],
-            [2, '--house-arcade', '--arcade-line', 1.8],
+          // Sobre la foto el relleno deja ver el tejado.
+          for (const [cls, style, line, weight, veil] of [
+            [0, '--map-building', '--map-building-line', 0.8, 0],
+            [1, '--house-partial', '--house-partial-line', 1, 0.3],
+            [2, '--house-arcade', '--arcade-line', 1.8, 0.45],
           ]) {
+            if (photoOn && !veil) continue;
             path(found.buildings.filter((f) => f.cls === cls));
             ctx.fillStyle = colour(style);
+            ctx.globalAlpha = photoOn ? veil : 1;
             ctx.fill();
+            ctx.globalAlpha = 1;
             if (z >= 16 || cls === 2) {
               ctx.strokeStyle = colour(line);
               ctx.lineWidth = weight;
@@ -374,8 +383,10 @@
             }
           }
         }
+        ctx.globalAlpha = photoOn ? 0.75 : 1;
         if (z >= 16) fill('overhangs', colour('--overhang'));
         fill('arcades', colour('--arcade'));
+        ctx.globalAlpha = 1;
         if (found.arcades) {
           path(found.arcades);
           ctx.strokeStyle = colour('--arcade-line');
@@ -400,7 +411,7 @@
     });
 
     const layer = new Layer({
-      minZoom: 13, maxZoom: 19, keepBuffer: 3, updateWhenZooming: false,
+      minZoom: 13, maxZoom: 19, keepBuffer: 3, updateWhenZooming: false, zIndex: 1,
       attribution: '© OpenStreetMap · Overture Maps',
     });
     // Solo se repinta si cambia algo que se note.
@@ -411,6 +422,11 @@
       shelterOn = on;
       layer.repaint();
     };
+    layer.setPhoto = (on) => {
+      if (on === photoOn) return;
+      photoOn = on;
+      layer.repaint();
+    };
     layer.restyle = () => {
       palette = new Map();
       labelCache.clear();
@@ -419,6 +435,13 @@
     layer.buildingAt = ({ x, y }) => (collect(grid, x, y, x, y).buildings || []).find((f) => inside(f.pts, x, y)) || null;
     return layer;
   }
+
+  // Ortofoto oficial (PNOA, del Instituto Geográfico Nacional). Va debajo del plano y necesita red.
+  const photo = (L) => L.tileLayer(
+    'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage'
+    + '&STYLE=default&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',
+    { minZoom: 13, maxZoom: 20, zIndex: 0, detectRetina: true, attribution: 'Foto: PNOA © IGN España (CC BY 4.0)' },
+  );
 
   function drawLabels(ctx, labels, size, px, py, colour) {
     ctx.textAlign = 'center';
@@ -453,5 +476,5 @@
     }
   }
 
-  root.Basemap = { create, paintQueue, edgesNear };
+  root.Basemap = { create, photo, paintQueue, edgesNear };
 })(this);

@@ -30,7 +30,7 @@
     nav: null, follow: false, pending: null, quiet: false,
     edits: read(STORE.edits, []), editType: 'add', editStart: null,
   };
-  const prefs = { choice: 'balanced', voice: false, shelter: true, saved: {}, recents: [], installDismissed: false, ...read(STORE.prefs, {}) };
+  const prefs = { choice: 'balanced', voice: false, shelter: true, photo: false, saved: {}, recents: [], installDismissed: false, ...read(STORE.prefs, {}) };
   const savePrefs = () => write(STORE.prefs, prefs);
 
   const el = (tag, attrs = {}, ...children) => {
@@ -140,6 +140,14 @@
   // ---- mapa -----------------------------------------------------------------
   let map, base, sheet, locator, routeLayer, pins, editLayer, meLayer, meMarker, meCircle;
   let framed = null; // ruta encuadrada; se suelta en cuanto tocas el mapa
+  let aerial, aerialFailed = false;
+
+  function showPhoto(on) {
+    aerialFailed = false;
+    base.setPhoto(on);
+    if (on) aerial.addTo(map);
+    else aerial.remove();
+  }
 
   function makeMap(data, landmarks) {
     map = L.map('map', {
@@ -147,6 +155,11 @@
     }).setView([43.3705, -8.3972], 16);
     map.attributionControl.setPrefix(false);
     base = Basemap.create(L, data, projection, landmarks).addTo(map);
+    aerial = Basemap.photo(L).on('tileerror', () => {
+      if (!aerialFailed) toast('No se pudo cargar la foto aérea. Necesita internet.');
+      aerialFailed = true;
+    });
+    showPhoto(prefs.photo);
     editLayer = L.layerGroup().addTo(map);
     routeLayer = L.layerGroup().addTo(map);
     pins = L.layerGroup().addTo(map);
@@ -1011,6 +1024,8 @@
     $('layers-button').onclick = () => toggleLayers();
     $('show-shelter').checked = prefs.shelter;
     $('show-shelter').onchange = () => { prefs.shelter = $('show-shelter').checked; savePrefs(); renderWeather(); };
+    $('show-photo').checked = prefs.photo;
+    $('show-photo').onchange = () => { prefs.photo = $('show-photo').checked; savePrefs(); showPhoto(prefs.photo); };
     $('locate-button').onclick = locateTapped;
     $('refuge').onclick = () => { locator.askCompass(); refuge(myPlace()); };
     $('use-here').onclick = () => {
