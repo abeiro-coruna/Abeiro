@@ -1,5 +1,7 @@
-# Cada cuarto de hora copia a la rama «observaciones» lo que miden las estaciones de Coruña.
-# GitHub puede retrasar las tareas programadas, y las desactiva tras 60 días sin cambios en el repositorio.
+# Copia a la rama «observaciones» lo que miden las estaciones de Coruña.
+# GitHub retrasa mucho las tareas programadas (pedida cada cuarto de hora, sale cada hora más o
+# menos), así que cada ejecución lee cuatro veces, una por cuarto de hora. La siguiente la releva.
+# También las desactiva tras 60 días sin cambios en el repositorio.
 # Si no quieres esta tarea, borra este fichero: la app funciona igual, solo con la previsión.
 name: Mediciones de MeteoGalicia
 
@@ -13,22 +15,15 @@ permissions:
 
 concurrency:
   group: observaciones
+  cancel-in-progress: true
 
 jobs:
   recoger:
     runs-on: ubuntu-latest
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v7
-      - name: Leer las estaciones
-        run: |
-          mkdir salida
-          python3 tools/observations.py salida/obs.json
-      - name: Guardar en la rama observaciones (un solo commit, sin historial)
+      - name: Leer las estaciones y guardar en la rama observaciones
         env:
           TOKEN: ${{ github.token }}
-        run: |
-          cd salida
-          git init -q -b observaciones
-          git add obs.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'mediciones'
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" observaciones
+        run: python3 tools/observations.py obs.json --veces 4 --cada 900 --publicar
