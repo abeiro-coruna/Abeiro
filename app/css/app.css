@@ -172,7 +172,20 @@ button svg { flex: none; }
 .fab[data-state='denied'], .fab[data-state='unavailable'] { color: var(--danger); }
 .fab[data-state='asking'] svg { animation: pulse 1s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .3; } }
-#app[data-full] #fabs, #app[data-full] #layers { visibility: hidden; }
+#app[data-full] #fabs, #app[data-full] #layers, #app[data-full] #view-button { visibility: hidden; }
+#view-button {
+  position: absolute; z-index: 650; left: 10px; bottom: calc(var(--covered-px) + 22px);
+  display: flex; align-items: center; gap: 9px; height: 52px; padding: 4px 14px 4px 4px;
+  border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); font-weight: 700; font-size: 14px; white-space: nowrap;
+}
+#view-button .thumb { width: 44px; height: 44px; border-radius: 12px; background: url(../img/satelite.jpg) center / cover; }
+#view-button[data-mode='foto'] .thumb { background-image: url(../img/plano.svg); }
+#view-short { display: none; }
+/* Fuera del inicio hay menos mapa: queda la miniatura con una palabra debajo. */
+#app:not([data-view='home']) #view-button { flex-direction: column; gap: 2px; width: 56px; height: 62px; padding: 3px; font-size: 11px; line-height: 1.1; }
+#app:not([data-view='home']) #view-button .thumb { width: 50px; height: 40px; }
+#app:not([data-view='home']) #view-label { display: none; }
+#app:not([data-view='home']) #view-short { display: block; }
 #app[data-view='nav'] #locate-button { display: none; } /* ahí ya está «Centrar» */
 #layers {
   position: absolute; z-index: 660; right: 68px; bottom: calc(var(--covered-px) + 22px);
@@ -377,6 +390,7 @@ button svg { flex: none; }
   #grip { height: 12px; }
   #grip button { display: none; }
   #fabs { bottom: 24px; right: 16px; }
+  #view-button { left: 424px; bottom: 24px; }
   #layers { bottom: 24px; right: 74px; }
   .leaflet-bottom { bottom: 0; }
   #toast { left: 424px; bottom: 24px; }
@@ -401,6 +415,7 @@ button svg { flex: none; }
   #app[data-view='nav'] #nav-time { font-size: 24px; }
   #toast { left: 344px; bottom: 16px; }
   #fabs { bottom: 16px; }
+  #view-button { left: calc(env(safe-area-inset-left, 0px) + 344px); bottom: 16px; }
   #layers { bottom: 16px; }
 }
 @media (max-height: 620px) and (max-width: 899px) and (orientation: portrait) {

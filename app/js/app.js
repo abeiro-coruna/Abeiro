@@ -140,13 +140,19 @@
   // ---- mapa -----------------------------------------------------------------
   let map, base, sheet, locator, routeLayer, pins, editLayer, meLayer, meMarker, meCircle;
   let framed = null; // ruta encuadrada; se suelta en cuanto tocas el mapa
-  let aerial, aerialFailed = false;
+  let aerial, satellite = false;
 
-  function showPhoto(on) {
-    aerialFailed = false;
+  function showSatellite(on) {
+    satellite = on;
     base.setPhoto(on);
     if (on) aerial.addTo(map);
     else aerial.remove();
+    // El botón enseña adónde lleva, no dónde estás.
+    $('view-button').dataset.mode = on ? 'foto' : 'plano';
+    const text = on ? 'Ver mapa' : 'Ver modo satélite';
+    $('view-label').textContent = text;
+    $('view-short').textContent = on ? 'Mapa' : 'Satélite';
+    $('view-button').setAttribute('aria-label', text);
   }
 
   function makeMap(data, landmarks) {
@@ -155,11 +161,12 @@
     }).setView([43.3705, -8.3972], 16);
     map.attributionControl.setPrefix(false);
     base = Basemap.create(L, data, projection, landmarks).addTo(map);
-    aerial = Basemap.photo(L).on('tileerror', () => {
-      if (!aerialFailed) toast('No se pudo cargar la foto aérea. Necesita internet.');
-      aerialFailed = true;
+    // Sin red se vuelve al mapa, pero se recuerda la preferencia para la próxima vez.
+    aerial = Basemap.photo(L, () => {
+      showSatellite(false);
+      toast('El modo satélite necesita internet. Te dejo el mapa.');
     });
-    showPhoto(prefs.photo);
+    showSatellite(prefs.photo);
     editLayer = L.layerGroup().addTo(map);
     routeLayer = L.layerGroup().addTo(map);
     pins = L.layerGroup().addTo(map);
@@ -169,6 +176,8 @@
     map.on('dragstart', () => setFollow(false));
     $('map').addEventListener('pointerdown', () => { framed = null; });
     new ResizeObserver(() => { map.invalidateSize({ animate: false }); frame(); }).observe($('map'));
+    // La tarjeta del tiempo encoge con una animación: hay que volver a medir cuando acaba.
+    $('weather').addEventListener('transitionend', (event) => { if (event.propertyName === 'height') frame(); });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { base.restyle(); drawRoute(); });
     document.fonts?.ready.then(() => base.restyle());
   }
@@ -194,11 +203,13 @@
     if (!framed || !map) return;
     const gap = covered();
     const size = map.getSize();
-    // Si los paneles casi llenan la pantalla se encuadra con márgenes mínimos.
-    const tight = size.y - gap.top - gap.bottom < 160;
+    // Con poco sitio entre la tarjeta y el panel se apuran los márgenes; sin nada, se ignora la tarjeta.
+    const room = size.y - gap.top - gap.bottom;
+    const air = room < 160 ? 8 : 24;
     map.fitBounds(framed, {
-      paddingTopLeft: [gap.left + 28, tight ? 20 : gap.top + 24],
-      paddingBottomRight: [tight ? 28 : 60, gap.bottom + 24],
+      // A los lados quedan libres el botón de satélite y los redondos, para que no tapen la ruta.
+      paddingTopLeft: [gap.left + 74, room < 80 ? 20 : gap.top + air],
+      paddingBottomRight: [60, gap.bottom + air],
       maxZoom: 18, animate: false,
     });
   }
@@ -1024,8 +1035,7 @@
     $('layers-button').onclick = () => toggleLayers();
     $('show-shelter').checked = prefs.shelter;
     $('show-shelter').onchange = () => { prefs.shelter = $('show-shelter').checked; savePrefs(); renderWeather(); };
-    $('show-photo').checked = prefs.photo;
-    $('show-photo').onchange = () => { prefs.photo = $('show-photo').checked; savePrefs(); showPhoto(prefs.photo); };
+    $('view-button').onclick = () => { prefs.photo = !satellite; savePrefs(); showSatellite(prefs.photo); };
     $('locate-button').onclick = locateTapped;
     $('refuge').onclick = () => { locator.askCompass(); refuge(myPlace()); };
     $('use-here').onclick = () => {

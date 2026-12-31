@@ -142,9 +142,41 @@ test('con foto aérea solo queda lo que tapa, sobre un fondo transparente', () =
   assert.ok(used(paint(), '--map-land'), 'al quitar la foto vuelve el plano');
 });
 
-test('la foto aérea es la oficial del IGN y lleva su crédito', () => {
+// Una capa de Leaflet de mentira que deja disparar sus avisos.
+function fakePhoto(onFail) {
+  const heard = {};
   let asked;
-  Basemap.photo({ tileLayer: (url, options) => (asked = { url, options }) });
+  Basemap.photo({ tileLayer: (url, options) => {
+    asked = { url, options };
+    const layer = { on(name, fn) { heard[name] = fn; return layer; } };
+    return layer;
+  } }, onFail);
+  return { asked, fire: (name, times = 1) => { for (let i = 0; i < times; i++) heard[name](); } };
+}
+
+test('si la foto no llega avisa una sola vez, para volver al mapa', () => {
+  let failures = 0;
+  const { fire } = fakePhoto(() => failures++);
+  fire('add');
+  fire('tileerror', 3);
+  assert.strictEqual(failures, 0, 'un fallo suelto no basta');
+  fire('tileerror', 9);
+  assert.strictEqual(failures, 1);
+  fire('add'); // se vuelve a intentar
+  fire('tileerror', 4);
+  assert.strictEqual(failures, 2);
+});
+
+test('fallos sueltos entre fotos que sí llegan no quitan la vista', () => {
+  let failures = 0;
+  const { fire } = fakePhoto(() => failures++);
+  fire('add');
+  for (let i = 0; i < 6; i++) { fire('tileerror', 3); fire('tileload'); }
+  assert.strictEqual(failures, 0);
+});
+
+test('la foto aérea es la oficial del IGN y lleva su crédito', () => {
+  const { asked } = fakePhoto();
   assert.match(asked.url, /^https:\/\/www\.ign\.es\/wmts\/pnoa-ma\?.*TILEMATRIX=\{z\}.*TILEROW=\{y\}.*TILECOL=\{x\}/);
   assert.match(asked.options.attribution, /PNOA.*IGN.*CC BY 4\.0/);
 });

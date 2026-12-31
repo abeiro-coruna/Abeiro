@@ -347,7 +347,7 @@
         }
 
         if (z >= 16 && shelterOn && wind && found.buildings) {
-          ctx.globalAlpha = photoOn ? 0.18 : 0.34;
+          ctx.globalAlpha = photoOn ? 0.12 : 0.34;
           ctx.drawImage(rainShadow(found.buildings, wind, px, py, size, ratio, colour), 0, 0, size.x, size.y);
           ctx.globalAlpha = 1;
         }
@@ -437,11 +437,21 @@
   }
 
   // Ortofoto oficial (PNOA, del Instituto Geográfico Nacional). Va debajo del plano y necesita red.
-  const photo = (L) => L.tileLayer(
-    'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage'
-    + '&STYLE=default&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',
-    { minZoom: 13, maxZoom: 20, zIndex: 0, detectRetina: true, attribution: 'Foto: PNOA © IGN España (CC BY 4.0)' },
-  );
+  // `onFail` salta si fallan cuatro teselas seguidas: sin red no habría mapa que ver.
+  const photo = (L, onFail = () => {}) => {
+    let failed = 0;
+    return L.tileLayer(
+      'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage'
+      + '&STYLE=default&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg',
+      {
+        minZoom: 13, maxZoom: 20, zIndex: 0, detectRetina: true, updateWhenZooming: false,
+        attribution: 'Foto: PNOA © IGN (CC BY 4.0)',
+      },
+    )
+      .on('add', () => { failed = 0; })
+      .on('tileload', () => { failed = 0; })
+      .on('tileerror', () => { if (++failed === 4) onFail(); });
+  };
 
   function drawLabels(ctx, labels, size, px, py, colour) {
     ctx.textAlign = 'center';
