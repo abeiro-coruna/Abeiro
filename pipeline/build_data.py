@@ -9,8 +9,9 @@ Con --catastro se añaden además los recintos rotulados SOP (soportal) o PJE
 (pasaje) de la cartografía oficial del Catastro.
 
 Lo que OpenStreetMap no tiene y se ha comprobado en una foto va en
-comprobado.json: "add" es un soportal por el que se pasa (crea camino) y "techo"
-uno que solo tapa. desde/hasta son [lat, lng] por el centro de lo cubierto, como
+comprobado.json: "add" es un soportal por el que se pasa (crea camino), "techo"
+uno que solo tapa y "vuelo" un primer piso que sobresale (tapa a medias, ancho 1 m).
+desde/hasta son [lat, lng] por el centro de lo cubierto, como
 en las correcciones que copia la app; "fondo" es el ancho en metros (3 si falta). Una fachada curva
 o en esquina va con "puntos": la lista de [lat, lng] que la recorre.
 """
@@ -188,14 +189,20 @@ def catastro_arcades(path):
 
 
 def checked(path):
-    """Lo comprobado en fotos: (soportales por los que se pasa, techos que solo tapan)."""
-    walkways, roofs = [], []
+    """Lo comprobado en fotos: soportales por los que se pasa, techos que solo tapan y
+    primeros pisos que sobresalen (tapan a medias)."""
+    walkways, roofs, juts = [], [], []
     for entry in json.loads(Path(path).read_text(encoding="utf-8")):
         points = entry.get("puntos") or (entry["desde"], entry["hasta"])
         line = to_local(LineString([(lng, lat) for lat, lng in points]))
         strip = line.buffer(entry.get("fondo", 3) / 2, cap_style="flat", join_style="mitre")
-        {"add": walkways, "techo": roofs}[entry["tipo"]].append(strip)
-    return walkways, roofs
+        {"add": walkways, "techo": roofs, "vuelo": juts}[entry["tipo"]].append(strip)
+    return walkways, roofs, juts
+
+
+def add_juts(overhangs, juts, ground):
+    """Suma los primeros pisos vistos en fotos a los volados que ya traía el mapa, sin repetirlos."""
+    return polygons(unary_union(overhangs + open_overhangs(juts, ground))) if juts else overhangs
 
 
 def carve(ground, heights, walkways):
@@ -758,16 +765,17 @@ def main():
 
     print("edificios…", flush=True)
     ground, heights, over, shelters = building_layers(args.raw)
-    walkways, roofs = checked(CHECKED)
+    walkways, roofs, juts = checked(CHECKED)
     ground, heights = carve(ground, heights, walkways)
     pieces = open_overhangs(over, ground)
     arcades, overhangs = classify(pieces)
+    overhangs = add_juts(overhangs, juts, ground)
     if args.catastro:
         official = catastro_arcades(args.catastro)
         arcades = polygons(unary_union(arcades + official))
         print(f"  catastro: {len(official)} recintos SOP/PJE")
     arcades = polygons(unary_union(arcades + walkways))
-    print(f"  comprobado en fotos: {len(walkways)} soportales, {len(roofs)} techos")
+    print(f"  comprobado en fotos: {len(walkways)} soportales, {len(roofs)} techos, {len(juts)} primeros pisos salientes")
     # Las marquesinas tapan y se pintan, pero no abren caminos nuevos: muchas están en recintos cerrados.
     canopies = classify(open_overhangs(shelters, ground))[0] + roofs
     roofed = polygons(unary_union(arcades + canopies))
