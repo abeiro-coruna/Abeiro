@@ -944,6 +944,7 @@
     const changed = $('edit-send').hidden !== !href;
     $('edit-send').hidden = $('send-note').hidden = !href;
     if (href) $('edit-send').href = href;
+    $('edit-copy').hidden = !state.edits.length; // sin nada marcado solo copiaría una lista vacía
     if (changed && state.view === 'edit' && sheet.snap === 'peek') fit('peek', { animate: false });
   }
 
