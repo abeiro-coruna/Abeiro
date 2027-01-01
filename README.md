@@ -35,10 +35,11 @@ borra `.github/workflows/observaciones.yml`.
 
 ## Avisos de soportales que faltan
 
-El botón «Enviar aviso» aparece cuando la página tiene un formulario de Google
-configurado. Crea uno con una sola pregunta de párrafo, sin recoger direcciones de
-correo, publícalo, pide su «enlace previamente rellenado» (escribiendo `PRUEBA` en
-la respuesta) y pégalo en `app/index.html`, en `<meta name="report-form">`.
+El botón «Enviar aviso» aparece al marcar un tramo y abre un formulario de Tally
+que recibe los tramos en un campo oculto, `tramo`, y tiene un comentario opcional.
+No pide nombre ni correo. El enlace está en `app/index.html`, en
+`<meta name="report-form">`, con `PRUEBA` donde va el aviso. También sirve el
+«enlace previamente rellenado» de un formulario de Google.
 
 ## Para tocarla
 

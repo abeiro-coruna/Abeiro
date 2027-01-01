@@ -9,11 +9,12 @@
     return JSON.stringify(edits.slice(-MOST).map((e) => ({ tipo: e.type, desde: geo(e.a), hasta: geo(e.b) })));
   }
 
-  // La plantilla es el «enlace previamente rellenado» de Google Forms: se cambia su primera respuesta.
+  // La plantilla es el enlace al formulario con una respuesta de muestra, que se cambia por el aviso:
+  // en Tally, el campo que valga PRUEBA; en Google Forms, su «enlace previamente rellenado».
   function link(template, message) {
     if (!template?.startsWith('https://')) return null;
     const url = new URL(template);
-    const field = [...url.searchParams.keys()].find((key) => key.startsWith('entry.'));
+    const field = [...url.searchParams].find(([key, value]) => key.startsWith('entry.') || value === 'PRUEBA')?.[0];
     if (!field) return null;
     url.searchParams.set(field, message);
     return url.toString();

@@ -25,6 +25,12 @@ test('el formulario se abre con el aviso ya escrito', () => {
   assert.strictEqual(url.pathname, '/forms/d/e/abc/viewform');
 });
 
+test('con un formulario de Tally, el aviso va donde pone PRUEBA', () => {
+  const url = new URL(Report.link('https://tally.so/r/abc?tramo=PRUEBA', '[{"tipo":"add"}]'));
+  assert.strictEqual(url.searchParams.get('tramo'), '[{"tipo":"add"}]');
+  assert.strictEqual(url.pathname, '/r/abc');
+});
+
 test('sin formulario configurado, o con un enlace que no sirve, no hay envío', () => {
   assert.strictEqual(Report.link('', 'x'), null);
   assert.strictEqual(Report.link(undefined, 'x'), null);
